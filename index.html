@@ -1309,13 +1309,11 @@
       }
 
       /* iOS Safari: простой frosted header вместо ablur (как нативный Safari) */
-      /* iOS Safari: фон шапки БЕЗ backdrop-filter
-        (иначе position:fixed у nav считает header containing block → док уезжает наверх) */
       html.is-ios-safari header,
       html.is-ios-safari header.scrolled {
-        background: rgba(24, 24, 24, 0.88);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
+        background: rgba(24, 24, 24, 0.72);
+        -webkit-backdrop-filter: blur(20px) saturate(1.5);
+        backdrop-filter: blur(20px) saturate(1.5);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       }
 
