@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#181818">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>riverya4life | Python &amp; Lua Developer</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1215,6 +1213,7 @@
           padding: .9rem .5rem
         }
 
+        /* the pale avatar glow and the purple blob sat right under the blur band and looked like a grey smear */
         body .hero-image .glow {
           animation: none;
           opacity: .4;
@@ -1302,23 +1301,13 @@
         height: calc(100% + 24px)
       }
 
-      /* iOS Safari: ablur вызывает чёрную полосу — отключаем */
+      /* iOS Safari: полностью убираем ablur-слой.
+         На остальных браузерах (Chrome, Firefox, Edge, Android) — оставляем.
+         `-webkit-touch-callout: none` есть только у WebKit (Safari + все браузеры на iOS).
+         Лучше никакого blur в зоне статус-бара, чем чёрная полоса от сломанного mask. */
       html.is-ios-safari header > ablur-layer,
       html.is-ios-safari .blur-bottom {
         display: none !important;
-      }
-
-      /* iOS Safari: простой frosted header вместо ablur (как нативный Safari) */
-      html.is-ios-safari header,
-      html.is-ios-safari header.scrolled {
-        background: rgba(24, 24, 24, 0.72);
-        -webkit-backdrop-filter: blur(20px) saturate(1.5);
-        backdrop-filter: blur(20px) saturate(1.5);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      html.is-ios-safari #progress {
-        top: env(safe-area-inset-top, 0px);
       }
 
       /* iOS / Safari: fill-available + убрать пустоту под футером */
