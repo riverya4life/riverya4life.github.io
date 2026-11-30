@@ -1286,8 +1286,8 @@
         }
       }
 
-      /* ===== ABLUR: слой лежит внутри шапки (как на сайте FistashkinBot) ===== */
-      header>ablur-layer {
+      /* ===== ABLUR: слой лежит внутри шапки ===== */
+      header > ablur-layer {
         position: absolute;
         top: 0;
         left: 0;
@@ -1297,14 +1297,24 @@
         z-index: -1
       }
 
-      header.scrolled>ablur-layer {
+      header.scrolled > ablur-layer {
         height: calc(100% + 24px)
       }
 
-      /* Если в РЕАЛЬНОМ iOS Safari появится чёрная полоса — раскомментируйте, слои скроются только там:
-html.is-ios-safari header > ablur-layer,
-html.is-ios-safari .blur-bottom{display:none!important}
-*/
+      /* iOS Safari: полностью убираем ablur-слой.
+         На остальных браузерах (Chrome, Firefox, Edge, Android) — оставляем.
+         `-webkit-touch-callout: none` есть только у WebKit (Safari + все браузеры на iOS).
+         Лучше никакого blur в зоне статус-бара, чем чёрная полоса от сломанного mask. */
+      html.is-ios-safari header > ablur-layer,
+      html.is-ios-safari .blur-bottom {
+        display: none !important;
+      }
+
+      /* iOS / Safari: fill-available + убрать пустоту под футером */
+      body > :last-child:not(footer) {
+        margin-bottom: 0;
+      }
+
       @supports (-webkit-touch-callout: none) {
         body {
           min-height: -webkit-fill-available
@@ -1437,13 +1447,29 @@ html.is-ios-safari .blur-bottom{display:none!important}
       } catch (e) {}
     </script>
     <script>
-      (function() {
-        var ua = navigator.userAgent,
-          platform = navigator.platform || "",
-          maxTouch = navigator.maxTouchPoints || 0;
-        var isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === "MacIntel" && maxTouch > 1);
-        var other = /CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(ua);
-        if (isIOS && !other) document.documentElement.classList.add("is-ios-safari");
+      (function () {
+        var ua = navigator.userAgent;
+        var platform = navigator.platform || "";
+        var maxTouch = navigator.maxTouchPoints || 0;
+
+        // iPhone / iPad / iPod + iPad в режиме "desktop site" (iPadOS 13+ маскируется под Mac)
+        var isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (platform === "MacIntel" && maxTouch > 1);
+
+        // Все не-Safari браузеры на iOS — у них в UA есть свой маркер
+        var isOtherIOSBrowser =
+          /CriOS/.test(ua) ||   // Chrome iOS
+          /FxiOS/.test(ua) ||   // Firefox iOS
+          /EdgiOS/.test(ua) ||  // Edge iOS
+          /OPiOS/.test(ua) ||   // Opera iOS
+          /GSA/.test(ua);       // Google Search App
+
+        var isIOSSafari = isIOS && !isOtherIOSBrowser;
+
+        if (isIOSSafari) {
+          document.documentElement.classList.add("is-ios-safari");
+        }
       })();
     </script>
     <script src="ablur.js" defer></script>
@@ -1598,6 +1624,16 @@ html.is-ios-safari .blur-bottom{display:none!important}
         <i class="fa-solid fa-arrow-up"></i>
       </a>
     </footer>
+    <script>
+      // FIX iOS Safari: с viewport-fit=cover навбар (и слой ablur) начинается от верха
+      // экрана и выше на высоту статус-бара, поэтому процентная маска растягивается —
+      // подгоняем end-at под новую высоту
+      if (window.CSS && CSS.supports("-webkit-touch-callout", "none")) {
+        document.querySelectorAll("ablur-layer").forEach(function (el) {
+          el.endAt = 50;
+        });
+      }
+    </script>
     <script>
       const io = new IntersectionObserver((entries) => {
         entries.forEach(e => {
