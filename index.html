@@ -1,1274 +1,191 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>riverya4life</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>riverya4life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 
-  :root {
-    --bg-page: #1a1a1a;
-    --bg-card: #000000;
-    --text-main: #ffffff;
-    --text-muted: #a0a0a0;
-    --border-color: #333;
-    --btn-bg: rgba(0, 0, 0, 0.6);
-    
-    --icon-bg: #d4ff42; 
-    --icon-glow: rgba(212, 255, 66, 0.3);
-    --glitch-1: rgba(255, 0, 0, 0.4);
-    --glitch-2: rgba(0, 255, 255, 0.4);
-  }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 40px 20px 150px;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.8s ease;
-    overflow-x: hidden;
-  }
-
-  /* Единая система hover/focus: одинаковая плавность и ощущение интерактивности */
-  .icon-btn, .subscribe-btn, #lang-button, .lang-option, .social-icon, .tab, .rich-link, .tech-tag {
-    transition:
-      background-color 0.22s ease,
-      color 0.22s ease,
-      opacity 0.22s ease,
-      border-color 0.22s ease,
-      box-shadow 0.22s ease,
-      transform 0.22s ease,
-      filter 0.22s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-
-  /* Общая реакция на наведение и клавиатурный фокус */
-  .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-  .lang-option:hover, .social-icon:hover, .tab:hover,
-  .rich-link:hover, .tech-tag:hover,
-  .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
-  .lang-option:focus-visible, .social-icon:focus-visible, .tab:focus-visible,
-  .rich-link:focus-visible, .tech-tag:focus-visible {
-    transform: translateY(-2px) scale(1.025);
-    filter: brightness(1.16);
-  }
-
-  .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-  .lang-option:hover, .tab:hover, .tech-tag:hover,
-  .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
-  .lang-option:focus-visible, .tab:focus-visible, .tech-tag:focus-visible {
-    border-color: rgba(255,255,255,0.38);
-    box-shadow: 0 5px 20px rgba(255,255,255,0.10);
-  }
-
-  /* Активная вкладка тоже получает полноценный hover, без скачка рамки */
-  .tab.active {
-    border: 1px solid rgba(255,255,255,0.1);
-    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease,
-      box-shadow 0.24s ease, transform 0.24s ease, filter 0.24s ease;
-  }
-  .tab.active:hover {
-    background: rgba(255,255,255,0.10);
-    border-color: rgba(255,255,255,0.42);
-    box-shadow: 0 5px 20px rgba(255,255,255,0.12);
-  }
-  .subscribe-btn:hover {
-    background: rgba(255,255,255,0.13);
-    box-shadow: 0 5px 22px rgba(255,255,255,0.12);
-  }
-
-  .social-icon:hover, .social-icon:focus-visible {
-    opacity: 1;
-    color: #fff;
-    text-shadow: 0 0 12px rgba(255,255,255,0.32);
-  }
-
-  .rich-link:hover, .rich-link:focus-visible {
-    box-shadow: 0 8px 24px rgba(255,255,255,0.06);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .icon-btn, .subscribe-btn, #lang-button, .lang-option, .social-icon, .tab, .rich-link, .tech-tag {
-      transition: none !important;
-    }
-    .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-    .lang-option:hover, .social-icon:hover, .tab:hover,
-    .rich-link:hover, .tech-tag:hover,
-    .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
-    .lang-option:focus-visible, .social-icon:focus-visible, .tab:focus-visible,
-    .rich-link:focus-visible, .tech-tag:focus-visible {
-      transform: none;
-    }
-  }
-
-  .linktree-card {
-    background-color: var(--bg-card);
-    width: 100%;
-    max-width: 540px;
-    border-radius: 24px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    animation: fadeIn 0.8s ease-out;
-    height: fit-content;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  /* --- ШАПКА (БАННЕР) --- */
-  .header-banner {
-    width: 100%;
-    height: 460px; 
-    position: relative;
-    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-    z-index: 1;
-    border-radius: 24px 24px 0 0;
-    overflow: hidden;
-  }
-
-  .header-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('https://github.com/riverya4life.png') center top/cover no-repeat;
-    z-index: 0;
-    will-change: opacity, filter;
-    opacity: var(--opacity, 1);
-    filter: grayscale(40%) contrast(1.1) brightness(var(--brightness, 1));
-  }
-
-  /* Верхние кнопки */
-  .top-controls {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    left: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
-  }
-
-  .icon-btn {
-    background: var(--btn-bg);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 50%;
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .icon-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255,255,255,0.3); }
-  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
-  .subscribe-btn {
-    background: var(--btn-bg);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-  }
-  .subscribe-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255,255,255,0.3); }
-
-  /* --- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ --- */
-  #lang-switcher { position: relative; }
-  
-  #lang-button {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--btn-bg); color: #fff;
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 8px 14px; border-radius: 20px;
-    font: 600 0.85rem 'Inter', sans-serif; cursor: pointer;
-    backdrop-filter: blur(8px); 
-    -webkit-backdrop-filter: blur(8px);
-  }
-  #lang-button:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255,255,255,0.3); }
-  #lang-button i { font-size: 0.7rem; transition: transform 0.2s; }
-  #lang-switcher.open #lang-button i { transform: rotate(180deg); }
-  
-  #lang-menu {
-    position: absolute; left: 0; top: calc(100% + 8px);
-    min-width: 160px; padding: 6px;
-    background: var(--btn-bg); 
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.15); 
-    border-radius: 20px;
-    opacity: 0; visibility: hidden; transform: translateY(6px);
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-    z-index: 20;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  }
-  
-  #lang-switcher.open #lang-menu { opacity: 1; visibility: visible; transform: none; }
-  
-  .lang-option {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    padding: 10px 14px; 
-    background: transparent; border: 0; border-radius: 14px;
-    color: #ffffff; font: 500 0.85rem 'Inter', sans-serif;
-    text-align: left; cursor: pointer;
-  }
-  .lang-option:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.12); }
-  .lang-option.active { color: var(--icon-bg); font-weight: 700; background: rgba(255,255,255,0.05); }
-  .lang-code { font-weight: 700; font-family: 'Share Tech Mono', monospace; width: 22px; opacity: 0.6; }
-  .lang-option.active .lang-code { opacity: 1; }
-
-  /* --- ОБЩИЙ КОНТЕЙНЕР --- */
-  .content-wrapper {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    z-index: 2;
-    margin-top: -120px; 
-  }
-
-  /* --- ПРОФИЛЬ --- */
-  .profile-section { padding: 0 24px; text-align: center; margin-bottom: 20px; }
-  .logo-wrap { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .logo-text {
-    font-family: 'Syncopate', sans-serif; font-size: 1.6rem; font-weight: 700;
-    letter-spacing: 0.15em; text-transform: uppercase; color: #fff;
-    text-shadow: 2px 0 0 var(--glitch-1), -2px 0 0 var(--glitch-2);
-    padding-left: 0.15em;
-  }
-  .bio {
-    font-family: 'VT323', monospace; font-size: 1.25rem; color: #fff;
-    letter-spacing: 0.02em; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-  }
-
-  /* --- СОЦСЕТИ --- */
-  .socials-row {
-    display: flex; justify-content: center; align-items: center;
-    flex-wrap: wrap; gap: 18px; padding: 0 16px; margin-bottom: 24px;
-  }
-  .social-icon {
-    color: #fff; display: grid; place-items: center;
-    text-decoration: none; font-size: 1.3rem;
-    opacity: 0.8;
-  }
-  .social-icon:hover { opacity: 1; }
-
-  /* --- ВКЛАДКИ --- */
-  .tabs-container { display: flex; justify-content: center; margin-bottom: 24px; padding: 0 16px; }
-  .tabs {
-    display: flex; background: rgba(255,255,255,0.05); border-radius: 30px;
-    padding: 4px; border: 1px solid rgba(255,255,255,0.05);
-    flex-wrap: wrap; justify-content: center;
-  }
-  .tab {
-    padding: 8px 20px; border-radius: 26px; font-size: 0.85rem; font-weight: 600;
-    color: var(--text-muted); cursor: pointer;
-    text-decoration: none; border: 1px solid transparent; background: transparent;
-    font-family: 'Inter', sans-serif; white-space: nowrap;
-  }
-  .tab:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.07); }
-  .tab.active { 
-    background: #000; color: #fff; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-    border: 1px solid rgba(255,255,255,0.1); 
-  }
-
-  /* --- КОНТЕНТ --- */
-  .tab-content { display: none; padding: 0 24px 32px; flex-direction: column; gap: 16px; }
-  .tab-content.active { display: flex; animation: fadeInTab 0.3s ease-out; }
-  @keyframes fadeInTab { from { opacity: 0; } to { opacity: 1; } }
-
-  .rich-link {
-    display: flex; align-items: center; background: #0f0f0f;
-    border: 1px solid #222; border-radius: 16px; overflow: hidden;
-    text-decoration: none; color: #fff; min-height: 80px;
-  }
-  .rich-link:hover { 
-    background: #151515; 
-    border-color: #444;
-  }
-
-  /* --- ИКОНКИ В КАРТОЧКАХ --- */
-  .link-icon-wrapper {
-    width: 80px; height: 100%; min-height: 80px; display: flex;
-    align-items: center; justify-content: center;
-    border-right: 1px solid #222; background: #141414; flex-shrink: 0;
-  }
-  .link-icon-box {
-    width: 44px; height: 44px; border-radius: 12px; background: var(--icon-bg);
-    color: #000; display: grid; place-items: center; font-size: 1.3rem;
-    box-shadow: 0 0 15px var(--icon-glow);
-  }
-
-  .link-info { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  .link-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
-  .link-desc { font-size: 0.8rem; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; line-height: 1.4; }
-  
-  .link-arrow { padding: 0 16px; opacity: 0.3; font-size: 1.2rem; }
-  .rich-link:hover .link-arrow { opacity: 0.8; }
-
-  /* --- СТИЛИ ДЛЯ ABOUT --- */
-  .about-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
-  .about-text p { margin-bottom: 12px; }
-  .about-text p:last-child { margin-bottom: 0; }
-  
-  .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .tech-tag {
-    background: rgba(255,255,255,0.05); border: 1px solid #333;
-    padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;
-    font-family: 'Share Tech Mono', monospace; color: #ccc; cursor: default;
-  }
-  .tech-tag:hover { border-color: #555; color: #fff; background: rgba(255,255,255,0.09); }
-
-
-  /* --- ГАЛЕРЕЯ / MEDIA --- */
-  .gallery-source-status { grid-column: 1 / -1; padding: 12px 4px; color: var(--text-muted); font-size: .78rem; text-align: center; }
-  .gallery-source-status.error { color: #d88; }
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .gallery-item {
-    position: relative;
-    border: 1px solid #242424;
-    border-radius: 14px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background: #101010;
-    cursor: zoom-in;
-    isolation: isolate;
-  }
-  .gallery-item img {
-    display: block;
-    width: 100%; height: 100%; object-fit: cover;
-    opacity: .88;
-    transition: opacity 280ms cubic-bezier(.22,.61,.36,1), transform 420ms cubic-bezier(.22,.61,.36,1);
-  }
-  .gallery-item:hover img { opacity: 1; transform: scale(1.025); }
-  .gallery-item::after {
-    content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
-    position: absolute; right: 12px; bottom: 12px;
-    width: 30px; height: 30px; border-radius: 50%;
-    display: grid; place-items: center; color: white;
-    background: rgba(0,0,0,.58); border: 1px solid rgba(255,255,255,.15);
-    opacity: 0; transform: translateY(4px);
-    transition: opacity 240ms ease, transform 240ms ease;
-    pointer-events: none;
-  }
-  .gallery-item:hover::after { opacity: 1; transform: translateY(0); }
-  .gallery-lightbox {
-    position: fixed; inset: 0; z-index: 99999;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; background: rgba(0,0,0,.88);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 240ms ease;
-    cursor: zoom-out; overflow: hidden; touch-action: none;
-  }
-  .gallery-lightbox.open { opacity: 1; visibility: visible; }
-  .gallery-lightbox img {
-    display: block; max-width: min(92vw, 1100px); max-height: 88vh;
-    width: auto; height: auto; object-fit: contain;
-    border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.5);
-    transform: translate3d(0,0,0) scale(1); transform-origin: center center;
-    transition: transform 180ms cubic-bezier(.2,.7,.2,1);
-    cursor: zoom-in; user-select: none; -webkit-user-drag: none;
-    will-change: transform;
-  }
-  .gallery-lightbox.zoomed img { max-width: min(92vw, 1100px); max-height: 88vh; cursor: grab; }
-  .gallery-lightbox.dragging img { transition: none; cursor: grabbing; }
-  .gallery-close {
-    position: absolute; top: 18px; right: 18px; width: 42px; height: 42px;
-    display: grid; place-items: center; border-radius: 50%;
-    color: white; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
-    cursor: pointer; font-size: 18px;
-    transform: translateY(0) scale(1);
-    box-shadow: 0 0 0 rgba(255,255,255,0);
-    transition: background-color 260ms cubic-bezier(.22,.61,.36,1),
-                border-color 260ms cubic-bezier(.22,.61,.36,1),
-                color 260ms cubic-bezier(.22,.61,.36,1),
-                transform 260ms cubic-bezier(.22,.61,.36,1),
-                box-shadow 260ms cubic-bezier(.22,.61,.36,1);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .gallery-close:hover {
-    background: rgba(255,255,255,.17);
-    border-color: rgba(255,255,255,.32);
-    transform: translateY(-2px) scale(1.035);
-    box-shadow: 0 8px 24px rgba(0,0,0,.24), 0 0 16px rgba(255,255,255,.07);
-  }
-  .gallery-close:active {
-    background: rgba(255,255,255,.22);
-    transform: translateY(0) scale(.96);
-    box-shadow: 0 2px 8px rgba(0,0,0,.22);
-    transition-duration: 120ms;
-  }
-  .gallery-close:focus-visible {
-    outline: 2px solid rgba(255,255,255,.72);
-    outline-offset: 3px;
-  }
-  .gallery-hint {
-    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,.58); font-size: .72rem; text-align: center;
-    white-space: nowrap; pointer-events: none;
-  }
-  @media (max-width: 420px) {
-    .gallery-grid { gap: 8px; }
-    .gallery-item { border-radius: 11px; }
-    .gallery-lightbox { padding: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gallery-item img, .gallery-item::after, .gallery-lightbox, .gallery-lightbox img, .gallery-close { transition: none !important; }
-  }
-
-  /* Анимация для i18n */
-  [data-i18n], [data-i18n-html], #lang-current { transition: opacity 0.2s ease; }
-
-  /* Hover smoothing patch: avoid scaling/filtering, which can feel twitchy near pointer edges */
-  .icon-btn, .subscribe-btn, #lang-button, .lang-option, .social-icon, .tab, .rich-link, .tech-tag {
-    transition: background-color 320ms cubic-bezier(.22,.61,.36,1),
-      color 320ms cubic-bezier(.22,.61,.36,1),
-      opacity 320ms cubic-bezier(.22,.61,.36,1),
-      border-color 320ms cubic-bezier(.22,.61,.36,1),
-      box-shadow 320ms cubic-bezier(.22,.61,.36,1),
-      transform 320ms cubic-bezier(.22,.61,.36,1),
-      text-shadow 320ms cubic-bezier(.22,.61,.36,1);
-    filter: none;
-  }
-  .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-  .lang-option:hover, .social-icon:hover, .tab:hover,
-  .rich-link:hover, .tech-tag:hover,
-  .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
-  .lang-option:focus-visible, .social-icon:focus-visible, .tab:focus-visible,
-  .rich-link:focus-visible, .tech-tag:focus-visible {
-    transform: translateY(-1px);
-    filter: none;
-  }
-  .tab:hover, .tab:focus-visible, .tab.active:hover { transform: none; }
-  .subscribe-btn:hover, .subscribe-btn:focus-visible { transform: translateY(-1px); }
-  .social-icon:hover, .social-icon:focus-visible { transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) {
-    .icon-btn, .subscribe-btn, #lang-button, .lang-option, .social-icon, .tab, .rich-link, .tech-tag { transition: none !important; }
-  }
-
-
-  /* --- SPLASH: reference-style click-to-enter --- */
-  #splash {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-  }
-  #splash.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .splash-text {
-    color: #fff;
-    font-size: clamp(0.85rem, 2vw, 1.1rem);
-    font-weight: 400;
-    letter-spacing: 0.25em;
-    text-transform: lowercase;
-    opacity: 0;
-    animation: splashFadeInText 1.4s ease forwards 0.5s;
-  }
-  .splash-text span { color: var(--icon-bg, #d4ff42); }
-  @keyframes splashFadeInText {
-    0% { opacity: 0; transform: translateY(8px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  body.splash-locked { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) {
-    #splash, .splash-text { transition: none !important; animation: none !important; opacity: 1; }
-  }
-
-
-  /* --- RESPONSIVE MOBILE LAYOUT --- */
-  @media (max-width: 600px) {
-    body {
-      padding: 12px 10px 32px;
-      min-height: 100svh;
-      align-items: flex-start;
-    }
-    .linktree-card {
-      width: 100%;
-      max-width: 100%;
-      border-radius: 20px;
-      overflow: clip;
-    }
-    .header-banner {
-      height: clamp(300px, 92vw, 390px);
-      border-radius: 20px 20px 0 0;
-    }
-    .top-controls {
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      gap: 8px;
-    }
-    .content-wrapper { margin-top: -105px; }
-    .profile-section {
-      padding: 0 14px;
-      margin-bottom: 16px;
-    }
-    .logo-wrap { gap: 6px; margin-bottom: 10px; }
-    .logo-text {
-      max-width: 100%;
-      font-size: clamp(.9rem, 4.6vw, 1.25rem);
-      line-height: 1.25;
-      letter-spacing: clamp(.06em, .5vw, .12em);
-      overflow-wrap: anywhere;
-      text-align: center;
-    }
-    .bio {
-      max-width: 34ch;
-      margin-inline: auto;
-      font-size: clamp(1rem, 4.5vw, 1.2rem);
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-    .socials-row {
-      gap: clamp(12px, 4vw, 18px);
-      padding: 0 12px;
-      margin-bottom: 20px;
-    }
-    .social-icon { font-size: 1.15rem; }
-    .tabs-container { padding: 0 12px; margin-bottom: 18px; }
-    .tabs {
-      display: grid;
-      width: 100%;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      flex-wrap: nowrap;
-      padding: 4px;
-      gap: 2px;
-    }
-    .tab {
-      min-width: 0;
-      padding: 9px 4px;
-      font-size: clamp(.66rem, 2.8vw, .78rem);
-      line-height: 1.15;
-      white-space: normal;
-      text-align: center;
-    }
-    .tab-content { padding: 0 14px 24px; gap: 12px; }
-    .rich-link { min-height: 72px; border-radius: 14px; }
-    .link-icon-wrapper { width: 66px; min-height: 72px; }
-    .link-icon-box { width: 42px; height: 42px; border-radius: 11px; font-size: 1.2rem; }
-    .link-info { min-width: 0; padding: 10px 12px; }
-    .link-title { font-size: .88rem; line-height: 1.25; overflow-wrap: anywhere; }
-    .link-desc { font-size: .72rem; line-height: 1.3; overflow-wrap: anywhere; }
-    .link-arrow { padding: 0 10px; font-size: 1rem; }
-    .tech-stack { gap: 6px; }
-    .tech-tag { padding: 5px 9px; font-size: .7rem; }
-    .gallery-grid { gap: 8px; }
-    .gallery-item { border-radius: 11px; }
-    .gallery-lightbox { padding: 12px; }
-    .gallery-lightbox img { max-width: 96vw; max-height: 78svh; border-radius: 9px; }
-    .gallery-hint {
-      width: calc(100% - 28px);
-      bottom: max(12px, env(safe-area-inset-bottom));
-      white-space: normal;
-      line-height: 1.45;
-      font-size: .68rem;
-    }
-  }
-
-  @media (max-width: 380px) {
-    body { padding: 8px 7px 24px; }
-    .linktree-card { border-radius: 17px; }
-    .header-banner { height: 300px; }
-    .content-wrapper { margin-top: -90px; }
-    .profile-section { padding-inline: 10px; }
-    .logo-text { font-size: clamp(.78rem, 4.3vw, .95rem); letter-spacing: .06em; }
-    .tabs-container { padding-inline: 8px; }
-    .tab { padding-inline: 2px; font-size: .64rem; }
-    .tab-content { padding-inline: 10px; }
-    .link-icon-wrapper { width: 58px; }
-    .link-icon-box { width: 38px; height: 38px; }
-    .link-info { padding-inline: 10px; }
-    .link-arrow { padding-inline: 7px; }
-  }
-
-  @media (max-width: 340px) {
-    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tab { font-size: .72rem; padding: 8px 4px; }
-    .link-desc { font-size: .68rem; }
-  }
-
-</style>
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body class="splash-locked">
 
-<div id="splash" role="button" tabindex="0" aria-label="Click to enter">
-  <p class="splash-text" id="splash-text">Click to <span>enter</span></p>
-</div>
-
-<div class="linktree-card">
-
-  <!-- Баннер -->
-  <div class="header-banner" id="banner">
-    <div class="top-controls">
-      <!-- Переключатель языков -->
-      <div id="lang-switcher">
-        <button id="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <i class="fas fa-globe"></i>
-          <span id="lang-current">RU</span>
-          <i class="fas fa-chevron-down"></i>
-        </button>
-        <div id="lang-menu" role="menu"></div>
-      </div>
-      
-      <div style="display: flex; gap: 8px;">
-        <a href="https://github.com/riverya4life" target="_blank" class="subscribe-btn" data-i18n="btn_subscribe">Подписаться</a>
-        <button class="icon-btn" aria-label="Share">
-          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-        </button>
-      </div>
-    </div>
+  <div id="splash" role="button" tabindex="0" aria-label="Click to enter">
+    <p class="splash-text" id="splash-text">Click to <span>enter</span></p>
   </div>
 
-  <!-- Контент -->
-  <div class="content-wrapper" id="content-wrapper">
+  <div class="linktree-card">
 
-    <div class="profile-section">
-      <div class="logo-wrap">
-        <div class="logo-text">riverya4fvckcvnt</div>
-      </div>
-      <p class="bio" data-i18n="bio">Python и Lua разработчик. Создаю Discord-ботов и скрипты для GTA: SAMP.</p>
-    </div>
-
-    <div class="socials-row">
-      <a href="https://www.instagram.com/riverya4life" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="https://www.youtube.com/@riverya4lifehomie" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-      <a href="https://www.tiktok.com/@riverya4life" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-      <a href="https://open.spotify.com/user/ri9hvlrpr9pxx8ziz3060d4j0?si=cf04a617625d4874" class="social-icon" title="Spotify"><i class="fab fa-spotify"></i></a>
-      <a href="https://www.twitch.tv/riverya4lifev" class="social-icon" title="Twitch"><i class="fab fa-twitch"></i></a>
-    </div>
-
-    <!-- Вкладки -->
-    <div class="tabs-container">
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('links')" data-tab="links" data-i18n="tab_links">Ссылки</button>
-        <button class="tab" onclick="switchTab('projects')" data-tab="projects" data-i18n="tab_projects">Проекты</button>
-        <button class="tab" onclick="switchTab('gallery')" data-tab="gallery" data-i18n="tab_gallery">Галерея</button>
-        <button class="tab" onclick="switchTab('about')" data-tab="about" data-i18n="tab_about">Обо мне</button>
+    <!-- Баннер -->
+    <div class="header-banner" id="banner">
+      <div class="top-controls">
+        <!-- Переключатель языков -->
+        <div id="lang-switcher">
+          <button id="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <i class="fas fa-globe"></i>
+            <span id="lang-current">RU</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="lang-menu" role="menu"></div>
+        </div>
+        
+        <div style="display: flex; gap: 8px;">
+          <a href="https://github.com/riverya4life" target="_blank" class="subscribe-btn" data-i18n="btn_subscribe">Подписаться</a>
+          <button class="icon-btn" aria-label="Share">
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Контент: Ссылки -->
-    <div id="tab-links" class="tab-content active">
-      <a href="https://github.com/riverya4life" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-github"></i></div></div>
-        <div class="link-info">
-          <div class="link-title" data-i18n="link_github_title">GitHub Профиль</div>
-          <div class="link-desc" data-i18n="link_github_desc">Исходный код и репозитории</div>
+    <!-- Контент -->
+    <div class="content-wrapper" id="content-wrapper">
+
+      <div class="profile-section">
+        <div class="logo-wrap">
+          <div class="logo-text">riverya4fvckcvnt</div>
         </div>
-        <div class="link-arrow">›</div>
-      </a>
-
-      <a href="https://discord.gg/Q69xQnzR6m" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-discord"></i></div></div>
-        <div class="link-info">
-          <div class="link-title" data-i18n="link_discord_title">Discord Сообщество</div>
-          <div class="link-desc" data-i18n="link_discord_desc">Присоединяйтесь к серверу</div>
-        </div>
-        <div class="link-arrow">›</div>
-      </a>
-
-      <a href="https://t.me/riverya4lifeoff" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-telegram-plane"></i></div></div>
-        <div class="link-info">
-          <div class="link-title" data-i18n="link_telegram_title">Telegram Канал</div>
-          <div class="link-desc" data-i18n="link_telegram_desc">Новости и обновления</div>
-        </div>
-        <div class="link-arrow">›</div>
-      </a>
-    </div>
-
-    <!-- Контент: Проекты -->
-    <div id="tab-projects" class="tab-content">
-      <a href="https://github.com/riverya4life/LunarisPrjkt" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-moon"></i></div></div>
-        <div class="link-info">
-          <div class="link-title">LunarisPrjkt</div>
-          <div class="link-desc" data-i18n="project_lunaris_desc">Скрипт для GTA: SAMP, который добавляет новые функции и делает игру удобнее.</div>
-        </div>
-        <div class="link-arrow">›</div>
-      </a>
-
-      <a href="https://github.com/fistashkinbot/FistashkinBot-Beta" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-robot"></i></div></div>
-        <div class="link-info">
-          <div class="link-title">FistashkinBot</div>
-          <div class="link-desc" data-i18n="project_fistashkin_desc">Discord-бот с экономикой, lite-модерацией и развлекательными функциями.</div>
-        </div>
-        <div class="link-arrow">›</div>
-      </a>
-
-      <a href="https://github.com/riverya4life/PC-Waveform" target="_blank" class="rich-link">
-        <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-wave-square"></i></div></div>
-        <div class="link-info">
-          <div class="link-title">PC Waveform</div>
-          <div class="link-desc" data-i18n="project_waveform_desc">Осциллограмма системного звука ПК (WASAPI loopback) в современном тёмном интерфейсе.</div>
-        </div>
-        <div class="link-arrow">›</div>
-      </a>
-    </div>
-
-
-    <!-- Контент: Галерея -->
-    <div id="tab-gallery" class="tab-content">
-      <div class="gallery-grid" id="github-gallery-grid">
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Электронная плата" loading="lazy"></button>
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Рабочее место разработчика" loading="lazy"></button>
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85" alt="Код на экране" loading="lazy"></button>
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Программирование" loading="lazy"></button>
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85" alt="Код и редактор" loading="lazy"></button>
-        <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Разработка проекта" loading="lazy"></button>
+        <p class="bio" data-i18n="bio">Python и Lua разработчик. Создаю Discord-ботов и скрипты для GTA: SAMP.</p>
       </div>
-    </div>
 
-    <!-- Контент: Обо мне -->
-    <div id="tab-about" class="tab-content">
-      <div class="about-text">
-        <p data-i18n="about_p1">Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.</p>
-        <p data-i18n="about_p2">В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.</p>
-        <p data-i18n="about_p3">Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.</p>
-        <p data-i18n="about_p4">Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).</p>
+      <div class="socials-row">
+        <a href="https://www.instagram.com/riverya4life" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@riverya4lifehomie" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@riverya4life" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://open.spotify.com/user/ri9hvlrpr9pxx8ziz3060d4j0?si=cf04a617625d4874" class="social-icon" title="Spotify"><i class="fab fa-spotify"></i></a>
+        <a href="https://www.twitch.tv/riverya4lifev" class="social-icon" title="Twitch"><i class="fab fa-twitch"></i></a>
       </div>
-      
-      <div class="tech-stack">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Lua</span>
-        <span class="tech-tag">C++</span>
-        <span class="tech-tag">JavaScript</span>
-        <span class="tech-tag">Node.js</span>
-        <span class="tech-tag">Kotlin</span>
-        <span class="tech-tag">.NET</span>
-        <span class="tech-tag">HTML</span>
-        <span class="tech-tag">CSS</span>
-        <span class="tech-tag">SQLite</span>
-        <span class="tech-tag">MongoDB</span>
-        <span class="tech-tag">Git</span>
-        <span class="tech-tag">GitLab</span>
-        <span class="tech-tag">Linux</span>
-        <span class="tech-tag">Windows</span>
-        <span class="tech-tag">VS Code</span>
-        <span class="tech-tag">Visual Studio</span>
-        <span class="tech-tag">IntelliJ IDEA</span>
+
+      <!-- Вкладки -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab active" data-tab="links" data-i18n="tab_links">Ссылки</button>
+          <button class="tab" data-tab="projects" data-i18n="tab_projects">Проекты</button>
+          <button class="tab" data-tab="gallery" data-i18n="tab_gallery">Галерея</button>
+          <button class="tab" data-tab="about" data-i18n="tab_about">Обо мне</button>
+        </div>
       </div>
-    </div>
 
-  </div> 
-</div>
+      <!-- Контент: Ссылки -->
+      <div id="tab-links" class="tab-content active">
+        <a href="https://github.com/riverya4life" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-github"></i></div></div>
+          <div class="link-info">
+            <div class="link-title" data-i18n="link_github_title">GitHub Профиль</div>
+            <div class="link-desc" data-i18n="link_github_desc">Исходный код и репозитории</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
 
+        <a href="https://discord.gg/Q69xQnzR6m" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-discord"></i></div></div>
+          <div class="link-info">
+            <div class="link-title" data-i18n="link_discord_title">Discord Сообщество</div>
+            <div class="link-desc" data-i18n="link_discord_desc">Присоединяйтесь к серверу</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
 
-<!-- Просмотр изображений галереи -->
-<div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
-  <button class="gallery-close" type="button" aria-label="Закрыть галерею"><i class="fas fa-times"></i></button>
-  <img id="gallery-lightbox-image" src="" alt="Просмотр изображения">
-  <div class="gallery-hint" data-i18n="gallery_hint">Click an image to zoom · Mouse wheel — zoom · Esc — close</div>
-</div>
+        <a href="https://t.me/riverya4lifeoff" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-telegram-plane"></i></div></div>
+          <div class="link-info">
+            <div class="link-title" data-i18n="link_telegram_title">Telegram Канал</div>
+            <div class="link-desc" data-i18n="link_telegram_desc">Новости и обновления</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
+      </div>
 
-<!-- Скрипты интерфейса и параллакса -->
-<script>
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab').forEach((tab) => {
-      const active = tab.dataset.tab === tabId;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-    document.querySelectorAll('.tab-content').forEach((content) => {
-      content.classList.toggle('active', content.id === `tab-${tabId}`);
-    });
-  }
+      <!-- Контент: Проекты -->
+      <div id="tab-projects" class="tab-content">
+        <a href="https://github.com/riverya4life/LunarisPrjkt" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-moon"></i></div></div>
+          <div class="link-info">
+            <div class="link-title">LunarisPrjkt</div>
+            <div class="link-desc" data-i18n="project_lunaris_desc">Скрипт для GTA: SAMP, который добавляет новые функции и делает игру удобнее.</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
 
-  const banner = document.getElementById('banner');
-  let isTicking = false;
+        <a href="https://github.com/fistashkinbot/FistashkinBot-Beta" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-robot"></i></div></div>
+          <div class="link-info">
+            <div class="link-title">FistashkinBot</div>
+            <div class="link-desc" data-i18n="project_fistashkin_desc">Discord-бот с экономикой, lite-модерацией и развлекательными функциями.</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
 
-  window.addEventListener('scroll', () => {
-    if (!isTicking) {
-      window.requestAnimationFrame(() => {
-        const scrollY = window.scrollY;
-        const maxScroll = 400; 
-        let progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+        <a href="https://github.com/riverya4life/PC-Waveform" target="_blank" class="rich-link">
+          <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fas fa-wave-square"></i></div></div>
+          <div class="link-info">
+            <div class="link-title">PC Waveform</div>
+            <div class="link-desc" data-i18n="project_waveform_desc">Осциллограмма системного звука ПК (WASAPI loopback) в современном тёмном интерфейсе.</div>
+          </div>
+          <div class="link-arrow">›</div>
+        </a>
+      </div>
 
-        banner.style.setProperty('--opacity', 1 - (progress * 0.85)); 
-        banner.style.setProperty('--brightness', 1 - (progress * 0.7)); 
+      <!-- Контент: Галерея -->
+      <div id="tab-gallery" class="tab-content">
+        <div class="gallery-grid" id="github-gallery-grid">
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Электронная плата" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Рабочее место разработчика" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85" alt="Код на экране" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Программирование" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85" alt="Код и редактор" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="Открыть изображение галереи" data-gallery-src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=90"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Разработка проекта" loading="lazy"></button>
+        </div>
+      </div>
 
-        isTicking = false;
-      });
-      isTicking = true;
-    }
-  }, { passive: true });
-</script>
+      <!-- Контент: Обо мне -->
+      <div id="tab-about" class="tab-content">
+        <div class="about-text">
+          <p data-i18n="about_p1">Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.</p>
+          <p data-i18n="about_p2">В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.</p>
+          <p data-i18n="about_p3">Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.</p>
+          <p data-i18n="about_p4">Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).</p>
+        </div>
+        
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Lua</span>
+          <span class="tech-tag">C++</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Kotlin</span>
+          <span class="tech-tag">.NET</span>
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">SQLite</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Git</span>
+          <span class="tech-tag">GitLab</span>
+          <span class="tech-tag">Linux</span>
+          <span class="tech-tag">Windows</span>
+          <span class="tech-tag">VS Code</span>
+          <span class="tech-tag">Visual Studio</span>
+          <span class="tech-tag">IntelliJ IDEA</span>
+        </div>
+      </div>
 
+    </div> 
+  </div>
 
-<script>
-(() => {
-  const overlay = document.getElementById('gallery-lightbox');
-  const viewer = document.getElementById('gallery-lightbox-image');
-  const closeBtn = overlay?.querySelector('.gallery-close');
-  if (!overlay || !viewer || !closeBtn) return;
-
-  // GitHub Gallery Parser: настрой репозиторий и папку с картинками ниже.
-  // Публичный репозиторий: API-токен не нужен.
-  const GITHUB_GALLERY = {
-    owner: 'riverya4life',
-    repo: 'riverya4life.github.io',
-    branch: 'main',
-    folder: 'assets'
-  };
-  const galleryGrid = document.getElementById('github-gallery-grid');
-  const galleryImageExtensions = /\.(avif|gif|jpe?g|png|webp|bmp)$/i;
-  const galleryStatus = document.createElement('div');
-  galleryStatus.className = 'gallery-source-status';
-  galleryStatus.setAttribute('role', 'status');
-
-  const isGitHubGalleryConfigured = () =>
-    GITHUB_GALLERY.owner !== 'YOUR_GITHUB_USERNAME' &&
-    GITHUB_GALLERY.repo !== 'YOUR_REPOSITORY' &&
-    Boolean(GITHUB_GALLERY.owner && GITHUB_GALLERY.repo && GITHUB_GALLERY.folder);
-
-  const filenameToAlt = filename => filename
-    .replace(/\.[^.]+$/, '')
-    .replace(/[-_]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const createGalleryCard = (imageUrl, filename) => {
-    const button = document.createElement('button');
-    button.className = 'gallery-item';
-    button.type = 'button';
-    button.setAttribute('aria-label', `Открыть: ${filenameToAlt(filename)}`);
-    button.dataset.gallerySrc = imageUrl;
-    const img = document.createElement('img');
-    img.src = imageUrl;
-    img.alt = filenameToAlt(filename);
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    button.appendChild(img);
-    return button;
-  };
-
-  const loadGitHubGallery = async () => {
-    if (!galleryGrid || !isGitHubGalleryConfigured()) return;
-    galleryStatus.textContent = 'Загружаю изображения из GitHub…';
-    galleryGrid.prepend(galleryStatus);
-    const encodedPath = GITHUB_GALLERY.folder.split('/').filter(Boolean).map(encodeURIComponent).join('/');
-    const endpoint = `https://api.github.com/repos/${encodeURIComponent(GITHUB_GALLERY.owner)}/${encodeURIComponent(GITHUB_GALLERY.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(GITHUB_GALLERY.branch)}`;
-    try {
-      const response = await fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!response.ok) throw new Error(response.status === 404 ? 'Репозиторий или папка не найдены.' : `GitHub API: ${response.status}`);
-      const entries = await response.json();
-      if (!Array.isArray(entries)) throw new Error('Указанный путь должен вести к папке.');
-      const images = entries
-        .filter(entry => entry.type === 'file' && galleryImageExtensions.test(entry.name) && entry.download_url)
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-      if (!images.length) throw new Error('В выбранной папке нет поддерживаемых изображений.');
-      galleryGrid.querySelectorAll('.gallery-item').forEach(card => card.remove());
-      images.forEach(entry => galleryGrid.appendChild(createGalleryCard(entry.download_url, entry.name)));
-      galleryStatus.remove();
-    } catch (error) {
-      console.warn('[GitHub Gallery]', error);
-      galleryStatus.classList.add('error');
-      galleryStatus.textContent = `Не удалось загрузить галерею: ${error.message} Показаны резервные изображения.`;
-    }
-  };
-  loadGitHubGallery();
-
-  let zoom = 1, panX = 0, panY = 0, dragging = false, lastX = 0, lastY = 0;
-  const minZoom = 1, maxZoom = 4;
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  const render = () => {
-    viewer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
-    overlay.classList.toggle('zoomed', zoom > 1.01);
-  };
-  const resetZoom = () => { zoom = 1; panX = 0; panY = 0; render(); };
-  const openViewer = (src, alt) => {
-    viewer.src = src;
-    viewer.alt = alt || 'Просмотр изображения';
-    resetZoom();
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeViewer = () => {
-    overlay.classList.remove('open', 'zoomed', 'dragging');
-    resetZoom(); viewer.src = ''; document.body.style.overflow = '';
-    dragging = false;
-  };
-  const zoomAt = (nextZoom, clientX, clientY) => {
-    const oldZoom = zoom;
-    nextZoom = clamp(nextZoom, minZoom, maxZoom);
-    if (nextZoom === oldZoom) return;
-    // Keep the point under the cursor stationary as zoom changes.
-    const localX = (clientX - window.innerWidth / 2 - panX) / oldZoom;
-    const localY = (clientY - window.innerHeight / 2 - panY) / oldZoom;
-    panX = clientX - window.innerWidth / 2 - localX * nextZoom;
-    panY = clientY - window.innerHeight / 2 - localY * nextZoom;
-    zoom = nextZoom;
-    if (zoom <= 1.001) { zoom = 1; panX = 0; panY = 0; }
-    render();
-  };
-
-  galleryGrid?.addEventListener('click', event => {
-    const item = event.target.closest('.gallery-item');
-    if (!item || !galleryGrid.contains(item)) return;
-    openViewer(item.dataset.gallerySrc || item.querySelector('img')?.src, item.querySelector('img')?.alt);
-  });
-  closeBtn.addEventListener('click', closeViewer);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeViewer(); });
-  viewer.addEventListener('click', e => {
-    e.stopPropagation();
-    if (zoom > 1.01) resetZoom();
-    else zoomAt(2, e.clientX, e.clientY);
-  });
-  overlay.addEventListener('wheel', e => {
-    if (!overlay.classList.contains('open')) return;
-    e.preventDefault();
-    const step = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-    zoomAt(zoom * step, e.clientX, e.clientY);
-  }, { passive: false });
-  viewer.addEventListener('pointerdown', e => {
-    if (zoom <= 1.01 || e.button !== 0) return;
-    dragging = true; lastX = e.clientX; lastY = e.clientY;
-    viewer.setPointerCapture?.(e.pointerId); overlay.classList.add('dragging'); e.preventDefault();
-  });
-  viewer.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    panX += e.clientX - lastX; panY += e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY; render();
-  });
-  const stopDrag = () => { dragging = false; overlay.classList.remove('dragging'); };
-  viewer.addEventListener('pointerup', stopDrag);
-  viewer.addEventListener('pointercancel', stopDrag);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeViewer(); });
-})();
-</script>
-
-<!-- Скрипт динамического цвета -->
-<script>
-  window.applyAccent = function(h, sat) {
-    const s = Math.min(100, Math.max(70, sat * 100 + 30));
-    const l = 65;
-    const iconColor = `hsl(${h}, ${s}%, ${l}%)`;
-    document.documentElement.style.setProperty('--icon-bg', iconColor);
-    document.documentElement.style.setProperty('--icon-glow', `hsla(${h}, ${s}%, ${l}%, 0.25)`);
-    document.documentElement.style.setProperty('--glitch-1', `hsla(${h}, 100%, 65%, 0.8)`);
-    document.documentElement.style.setProperty('--glitch-2', `hsla(${(h + 140) % 360}, 100%, 65%, 0.8)`);
-    document.documentElement.style.setProperty('--bg-page', `hsl(${h}, 15%, 7%)`);
-  };
-
-  (function() {
-    const sources = [
-      { url: 'https://avatars.githubusercontent.com/u/111198704?s=96&v=4', cors: true },
-      { url: 'https://github.com/riverya4life.png', cors: false }
-    ];
-    function extract(img) {
-      try {
-        const N = 48, c = document.createElement('canvas');
-        c.width = c.height = N;
-        const x = c.getContext('2d', { willReadFrequently: true });
-        x.drawImage(img, 0, 0, N, N);
-        const d = x.getImageData(0, 0, N, N).data;
-        const bins = Array.from({ length: 24 }, () => ({ w: 0, sn: 0, cs: 0, sat: 0 }));
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
-          const max = Math.max(r, g, b), min = Math.min(r, g, b), df = max - min;
-          const sat = max ? df / max : 0;
-          if (d[i + 3] < 200 || max < .2 || sat < .25) continue;
-          let h = df === 0 ? 0 : max === r ? ((g - b) / df) % 6 : max === g ? (b - r) / df + 2 : (r - g) / df + 4;
-          h = ((h * 60) + 360) % 360;
-          const w = sat * sat * max, rad = h * Math.PI / 180, bin = bins[Math.floor(h / 15) % 24];
-          bin.w += w; bin.sn += Math.sin(rad) * w; bin.cs += Math.cos(rad) * w; bin.sat += sat * w;
-        }
-        const best = bins.reduce((a, b) => b.w > a.w ? b : a);
-        if (best.w <= 0) return false;
-        const h = (Math.atan2(best.sn, best.cs) * 180 / Math.PI + 360) % 360, sat = best.sat / best.w;
-        applyAccent(h, sat);
-        return true;
-      } catch (e) { return false; }
-    }
-    (function tryNext(i) {
-      if (i >= sources.length) return;
-      const img = new Image();
-      if (sources[i].cors) img.crossOrigin = 'anonymous';
-      img.onload = () => { if (!extract(img)) tryNext(i + 1); };
-      img.onerror = () => tryNext(i + 1);
-      img.src = sources[i].url;
-    })(0);
-  })();
-</script>
-
-<!-- ЛОКАЛИЗАЦИЯ (i18n) -->
-<script>
-  const translations = {
-    en: {
-      meta_title: "riverya4life | Links",
-      btn_subscribe: "Subscribe",
-      bio: "Python & Lua Developer. I build Discord bots and GTA: SAMP scripts.",
-      tab_links: "Links",
-      tab_projects: "Projects",
-      tab_gallery: "Gallery",
-      tab_about: "About me",
-      gallery_hint: "Click an image to zoom · Mouse wheel — zoom · Esc — close",
-      splash_prefix: "Click to ",
-      splash_action: "enter",
-      
-      link_github_title: "GitHub Profile",
-      link_github_desc: "Source code and repositories",
-      link_discord_title: "Discord Community",
-      link_discord_desc: "Join the server",
-      link_telegram_title: "Telegram Channel",
-      link_telegram_desc: "News and updates",
-      
-      project_lunaris_desc: "GTA: SAMP script that adds new features and makes your gameplay more convenient.",
-      project_fistashkin_desc: "Discord bot with economy, lite-moderation, and entertainment features.",
-      project_waveform_desc: "Oscillogram of PC system audio (WASAPI loopback) in a modern dark-themed interface.",
-      
-      about_p1: "I’m interested in developing, moderating and creating interesting projects for communities.",
-      about_p2: "In my free time I study new languages, such as C++, JavaScript and Lua.",
-      about_p3: "I’m working on FistashkinBot for Discord, and I also write scripts for GTA: SAMP.",
-      about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro)."
-    },
-    ru: {
-      meta_title: "riverya4life | Ссылки",
-      btn_subscribe: "Подписаться",
-      bio: "Python и Lua разработчик. Создаю Discord-ботов и скрипты для GTA: SAMP.",
-      tab_links: "Ссылки",
-      tab_projects: "Проекты",
-      tab_gallery: "Галерея",
-      tab_about: "Обо мне",
-      gallery_hint: "Клик по изображению — увеличить · Колесо мыши — масштаб · Esc — закрыть",
-      splash_prefix: "Нажмите, чтобы ",
-      splash_action: "войти",
-      
-      link_github_title: "GitHub Профиль",
-      link_github_desc: "Исходный код и репозитории",
-      link_discord_title: "Discord Сообщество",
-      link_discord_desc: "Присоединяйтесь к серверу",
-      link_telegram_title: "Telegram Канал",
-      link_telegram_desc: "Новости и обновления",
-      
-      project_lunaris_desc: "Скрипт для GTA: SAMP, который добавляет новые функции и делает игру удобнее.",
-      project_fistashkin_desc: "Discord-бот с экономикой, lite-модерацией и развлекательными функциями.",
-      project_waveform_desc: "Осциллограмма системного звука ПК (WASAPI loopback) в современном тёмном интерфейсе.",
-      
-      about_p1: "Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.",
-      about_p2: "В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.",
-      about_p3: "Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.",
-      about_p4: "Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro)."
-    },
-    uk: {
-      meta_title: "riverya4life | Посилання",
-      btn_subscribe: "Підписатися",
-      bio: "Python та Lua розробник. Створюю Discord-ботів та скрипти для GTA: SAMP.",
-      tab_links: "Посилання",
-      tab_projects: "Проєкти",
-      tab_gallery: "Галерея",
-      tab_about: "Про мене",
-      gallery_hint: "Натисніть на зображення, щоб збільшити · Колесо миші — масштаб · Esc — закрити",
-      splash_prefix: "Натисніть, щоб ",
-      splash_action: "увійти",
-      
-      link_github_title: "GitHub Профіль",
-      link_github_desc: "Вихідний код та репозиторії",
-      link_discord_title: "Discord Спільнота",
-      link_discord_desc: "Приєднуйтесь до сервера",
-      link_telegram_title: "Telegram Канал",
-      link_telegram_desc: "Новини та оновлення",
-      
-      project_lunaris_desc: "Скрипт для GTA: SAMP, який додає нові функції та робить гру зручнішою.",
-      project_fistashkin_desc: "Discord-бот з економікою, lite-модерацією та розважальними функціями.",
-      project_waveform_desc: "Осцилограма системного звуку ПК (WASAPI loopback) у сучасному темному інтерфейсі.",
-      
-      about_p1: "Мені цікаво розробляти, модерувати та створювати цікаві проєкти для спільнот.",
-      about_p2: "У вільний час вивчаю нові мови, такі як C++, JavaScript та Lua.",
-      about_p3: "Працюю над FistashkinBot для Discord, а також пишу скрипти для GTA: SAMP.",
-      about_p4: "Цікавий факт: я верифікований розробник ботів у Discord і реверс-інженер (використовую IDA Pro)."
-    }
-  };
-
-  const languages = {
-    en: { name: "English", code: "EN" },
-    ru: { name: "Русский", code: "RU" },
-    uk: { name: "Українська", code: "UK" },
-  };
-
-  const DEFAULT_LANG = "ru";
-  const I18N_FADE_MS = 200;
-
-  function detectLanguage() {
-    const saved = localStorage.getItem("siteLanguage");
-    if (saved && translations[saved]) return saved;
-    const nav = (navigator.language || "").slice(0, 2).toLowerCase();
-    return translations[nav] ? nav : DEFAULT_LANG;
-  }
-
-  function renderSplashText(lang) {
-    const pack = translations[lang];
-    const splashText = document.getElementById("splash-text");
-    if (!pack || !splashText) return;
-    splashText.innerHTML = `${pack.splash_prefix}<span>${pack.splash_action}</span>`;
-    const splash = document.getElementById("splash");
-    if (splash) splash.setAttribute("aria-label", `${pack.splash_prefix}${pack.splash_action}`.trim());
-  }
-
-  function translatePage(lang) {
-    const pack = translations[lang];
-    if (!pack) return;
-    renderSplashText(lang);
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.dataset.i18n;
-      if (key in pack) el.textContent = pack[key];
-    });
-
-    document.title = pack.meta_title;
-  }
-
-  function translatePageAnimated(lang, afterUpdate) {
-    const els = [...document.querySelectorAll("[data-i18n], #lang-current")];
-    const apply = () => { translatePage(lang); afterUpdate?.(); };
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (!els.length || reduce || !els[0].animate) return apply();
-
-    const out = els.map((el) =>
-      el.animate([{ opacity: 1 }, { opacity: 0 }],
-        { duration: I18N_FADE_MS, easing: "ease-in", fill: "forwards" })
-    );
-
-    setTimeout(() => {
-      apply();
-      out.forEach((a) => a.cancel());
-      els.forEach((el, i) =>
-        el.animate([{ opacity: 0 }, { opacity: 1 }],
-          { duration: 320, delay: Math.min(i * 12, 180), easing: "ease-out", fill: "backwards" })
-      );
-    }, I18N_FADE_MS);
-  }
-
-  function setLanguage(lang, { animate = true } = {}) {
-    if (!translations[lang]) return;
-    document.documentElement.lang = lang;
-    document.documentElement.dataset.lang = lang;
-    localStorage.setItem("siteLanguage", lang);
-
-    const after = () => updateLanguageSwitcher(lang);
-    animate ? translatePageAnimated(lang, after) : (translatePage(lang), after());
-  }
-
-  function updateLanguageSwitcher(lang) {
-    const cur = document.getElementById("lang-current");
-    if (cur) cur.textContent = languages[lang].code;
-
-    document.querySelectorAll(".lang-option").forEach((opt) => {
-      const active = opt.dataset.lang === lang;
-      opt.classList.toggle("active", active);
-      opt.setAttribute("aria-checked", String(active));
-    });
-  }
-
-  function toggleLangMenu(forceOpen) {
-    const wrap = document.getElementById("lang-switcher");
-    const btn = document.getElementById("lang-button");
-    if (!wrap || !btn) return;
-    const open = typeof forceOpen === "boolean" ? forceOpen : !wrap.classList.contains("open");
-    wrap.classList.toggle("open", open);
-    btn.setAttribute("aria-expanded", String(open));
-  }
-
-  function initLanguageSwitcher() {
-    const wrap = document.getElementById("lang-switcher");
-    const btn = document.getElementById("lang-button");
-    const menu = document.getElementById("lang-menu");
-    if (!wrap || !btn || !menu) return;
-
-    menu.innerHTML = "";
-    Object.entries(languages).forEach(([key, data]) => {
-      const opt = document.createElement("button");
-      opt.type = "button";
-      opt.className = "lang-option";
-      opt.dataset.lang = key;
-      opt.setAttribute("role", "menuitemradio");
-      opt.innerHTML = `<span class="lang-code">${data.code}</span><span>${data.name}</span>`;
-      opt.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleLangMenu(false);
-        if (key === document.documentElement.dataset.lang) return;
-        setLanguage(key);
-      });
-      menu.appendChild(opt);
-    });
-
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleLangMenu();
-    });
-    document.addEventListener("click", (e) => {
-      if (!wrap.contains(e.target)) toggleLangMenu(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") toggleLangMenu(false);
-    });
-  }
-
-
-  // Splash: click/Enter/Space to reveal the page
-  (() => {
-    const splash = document.getElementById("splash");
-    if (!splash) return;
-    let entered = false;
-    const enter = () => {
-      if (entered) return;
-      entered = true;
-      splash.classList.add("hidden");
-      document.body.classList.remove("splash-locked");
-      setTimeout(() => splash.remove(), 700);
-    };
-    splash.addEventListener("click", enter);
-    splash.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault(); enter();
-      }
-    });
-  })();
-
-  // Запуск локализации
-  initLanguageSwitcher();
-  setLanguage(detectLanguage(), { animate: false });
-</script>
+  <!-- Просмотр изображений галереи -->
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="gallery-close" type="button" aria-label="Закрыть галерею"><i class="fas fa-times"></i></button>
+    <img id="gallery-lightbox-image" src="" alt="Просмотр изображения">
+    <div class="gallery-hint desktop-hint" data-i18n="gallery_hint">Клик по изображению — увеличить · Колесо мыши — масштаб · Esc — закрыть</div>
+    <div class="gallery-hint mobile-hint" data-i18n="gallery_hint_mobile">Свайп — перемещение · Двойной тап — масштаб · Тап вне фото — закрыть</div>
+  </div>
 
 </body>
 </html>
