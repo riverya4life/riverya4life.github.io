@@ -1,7 +1,7 @@
 (() => {
   const translations = {
     en: {
-      meta_title: "riverya4life | Links",
+      meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Subscribe",
       bio: "Python & Lua Developer. I build Discord bots and GTA: SAMP scripts.",
       tab_links: "Links",
@@ -30,7 +30,7 @@
       about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro)."
     },
     ru: {
-      meta_title: "riverya4life | Ссылки",
+      meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Подписаться",
       bio: "Python и Lua разработчик. Создаю Discord-ботов и скрипты для GTA: SAMP.",
       tab_links: "Ссылки",
@@ -59,7 +59,7 @@
       about_p4: "Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro)."
     },
     uk: {
-      meta_title: "riverya4life | Посилання",
+      meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Підписатися",
       bio: "Python та Lua розробник. Створюю Discord-ботів та скрипти для GTA: SAMP.",
       tab_links: "Посилання",
@@ -125,6 +125,9 @@
     });
 
     document.title = pack.meta_title;
+
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", pack.meta_title);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", pack.meta_title);
   }
 
   function translatePageAnimated(lang, afterUpdate) {

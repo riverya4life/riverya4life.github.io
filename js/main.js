@@ -14,24 +14,110 @@
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   });
 
-  const splash = document.getElementById("splash");
+  const splash = document.getElementById('splash');
+  const audio = document.getElementById('music-audio');
+  const player = document.getElementById('music-player');
+  const title = document.getElementById('music-title');
+  const toggle = document.getElementById('music-toggle');
+  const icon = document.getElementById('music-icon');
+
+  const playlist = [
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames%20-%20Cynthoni.mp3', title: 'Cynthoni Of Flames — Cynthoni' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lexapro%20Doesn_t%20Work%20-%20Cynthoni.mp3', title: 'Lexapro Doesn_t Work — Cynthoni' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove%20-%20Sewerslvt.mp3', title: 'Newlove — Sewerslvt' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Pretty%20Cvnt%20-%20Sewerslvt.mp3', title: 'Pretty Cvnt — Sewerslvt' }
+  ];
+
+  let currentTrack = 0;
+  let manuallyPaused = false;
+  let initialRandomStartPending = true;
+
+  function seekToRandomTime() {
+    if (!initialRandomStartPending || !Number.isFinite(audio.duration) || audio.duration <= 1) return;
+
+    const margin = Math.min(30, audio.duration * 0.1);
+    const availableTime = Math.max(0, audio.duration - margin * 2);
+    audio.currentTime = margin + Math.random() * availableTime;
+    initialRandomStartPending = false;
+  }
+
+  function loadTrack(index, randomStart = false) {
+    const track = playlist[index];
+    initialRandomStartPending = randomStart;
+    audio.src = track.src;
+    audio.load();
+    title.textContent = track.title;
+  }
+
+  function playTrack() {
+    audio.play().then(() => {
+      icon.className = 'fas fa-pause';
+      toggle.setAttribute('aria-label', 'Пауза');
+      toggle.title = 'Пауза';
+    }).catch(() => {});
+  }
+
+  function pauseTrack() {
+    audio.pause();
+    icon.className = 'fas fa-play';
+    toggle.setAttribute('aria-label', 'Воспроизвести');
+    toggle.title = 'Воспроизвести';
+  }
+
+  function changeTrack(direction) {
+    currentTrack = (currentTrack + direction + playlist.length) % playlist.length;
+    loadTrack(currentTrack, false);
+    if (!manuallyPaused) {
+      const start = () => {
+        audio.removeEventListener('canplay', start);
+        playTrack();
+      };
+      audio.addEventListener('canplay', start);
+    }
+  }
+
+  loadTrack(currentTrack, true);
+  audio.volume = 0.05;
+
+  audio.addEventListener('loadedmetadata', seekToRandomTime);
+  audio.addEventListener('canplay', seekToRandomTime);
+
+  toggle.addEventListener('click', () => {
+    if (audio.paused) {
+      manuallyPaused = false;
+      playTrack();
+    } else {
+      manuallyPaused = true;
+      pauseTrack();
+    }
+  });
+
+  document.getElementById('music-prev').addEventListener('click', () => changeTrack(-1));
+  document.getElementById('music-next').addEventListener('click', () => changeTrack(1));
+  audio.addEventListener('ended', () => changeTrack(1));
+
   if (splash) {
     let entered = false;
     const enter = () => {
       if (entered) return;
       entered = true;
-      splash.classList.add("hidden");
-      document.body.classList.remove("splash-locked");
+      splash.classList.add('hidden');
+      document.body.classList.remove('splash-locked');
+      manuallyPaused = false;
+      playTrack();
       setTimeout(() => splash.remove(), 700);
     };
-    splash.addEventListener("click", enter);
-    splash.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+    splash.addEventListener('click', enter);
+    splash.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         enter();
       }
     });
   }
 
-  
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !audio.paused) pauseTrack();
+    else if (!document.hidden && !manuallyPaused) playTrack();
+  });
 })();

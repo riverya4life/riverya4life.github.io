@@ -8,21 +8,26 @@
   <meta name="description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta name="author" content="riverya4life">
   <meta name="robots" content="index, follow">
+  <meta name="application-name" content="riverya4life">
+  <meta name="apple-mobile-web-app-title" content="riverya4life">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png?v=20261206">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png?v=20261206">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/favicon.png?v=20261206">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="riverya4life">
-  <meta property="og:title" content="riverya4life">
+  <meta property="og:title" content="riverya4fvckcvnt">
   <meta property="og:description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta property="og:image" content="https://github.com/riverya4life.png">
   <meta property="og:image:alt" content="Аватар riverya4life">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="riverya4life">
+  <meta name="twitter:title" content="riverya4fvckcvnt">
   <meta name="twitter:description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta name="twitter:image" content="https://github.com/riverya4life.png">
 
-  <title>riverya4life</title>
+  <title>riverya4fvckcvnt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +38,7 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script src="js/parallax.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261210" defer></script>
 </head>
 <body class="splash-locked">
 
@@ -48,7 +53,7 @@
       <div class="hero-parallax-layer" id="hero-parallax">
         <img
           class="hero-img"
-          src="https://github.com/riverya4life.png"
+          src="https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/sewerslvt%27s.png"
           alt="riverya4life"
           loading="eager"
           decoding="async"
@@ -187,6 +192,22 @@
           <p data-i18n="about_p4">Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).</p>
         </div>
 
+        <div class="about-media-row">
+          <a class="discord-widget" href="https://discord.gg/Q69xQnzR6m" target="_blank" rel="noopener noreferrer" aria-label="Открыть Discord-сервер">
+            <img src="https://discord.c99.nl/widget/theme-4/668453200457760786.png" alt="Discord виджет riverya4life">
+          </a>
+
+          <aside id="music-player" class="music-player" aria-label="Музыкальный плеер">
+            <div class="music-song-icon" aria-hidden="true"><i class="fas fa-music"></i></div>
+            <span class="music-title" id="music-title">Загрузка...</span>
+            <div class="music-controls">
+              <button class="music-btn" id="music-prev" type="button" title="Предыдущий трек" aria-label="Предыдущий трек"><i class="fas fa-backward-step"></i></button>
+              <button class="music-btn music-btn-play" id="music-toggle" type="button" title="Воспроизвести" aria-label="Воспроизвести"><i class="fas fa-play" id="music-icon"></i></button>
+              <button class="music-btn" id="music-next" type="button" title="Следующий трек" aria-label="Следующий трек"><i class="fas fa-forward-step"></i></button>
+            </div>
+          </aside>
+        </div>
+
         <div class="tech-stack">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">Lua</span>
@@ -211,6 +232,8 @@
 
     </div>
   </div>
+
+  <audio id="music-audio" preload="auto"></audio>
 
   <!-- Просмотр изображений галереи -->
   <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
