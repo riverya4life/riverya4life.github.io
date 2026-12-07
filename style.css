@@ -1,5 +1,33 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+html {
+  background: #000;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 100000;
+  background: #000;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: env(safe-area-inset-bottom, 0px);
+  z-index: 100000;
+  background: #000;
+  pointer-events: none;
+}
+
 :root {
   --bg-page: #1a1a1a;
   --bg-card: #000000;
@@ -10,6 +38,8 @@
 
   --icon-bg: #d4ff42;
   --icon-glow: rgba(212, 255, 66, 0.3);
+  --icon-tint: rgba(212, 255, 66, 0.1);
+  --icon-border: rgba(212, 255, 66, 0.42);
   --glitch-1: rgba(255, 0, 0, 0.4);
   --glitch-2: rgba(0, 255, 255, 0.4);
 }
@@ -377,7 +407,7 @@ body {
 }
 .discord-widget:hover,
 .discord-widget:focus-visible {
-  border-color: rgba(212,255,66,.42);
+  border-color: var(--icon-border);
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(0,0,0,.28), 0 0 16px var(--icon-glow);
 }
@@ -424,6 +454,66 @@ body {
   transition: opacity 280ms cubic-bezier(.22,.61,.36,1), transform 420ms cubic-bezier(.22,.61,.36,1);
 }
 .gallery-item:hover img { opacity: 1; transform: scale(1.025); }
+.gallery-item.is-spoiler:not(.is-revealed) { cursor: pointer; }
+.gallery-item.is-spoiler:not(.is-revealed) img,
+.gallery-item.is-spoiler:not(.is-revealed):hover img {
+  filter: blur(15px) saturate(.72) brightness(.55);
+  transform: scale(1.08);
+}
+.gallery-item.is-spoiler:not(.is-revealed)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(12,12,12,.3), rgba(0,0,0,.62));
+  pointer-events: none;
+}
+.gallery-spoiler-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 20px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  background: rgba(12,12,12,.82);
+  box-shadow: 0 8px 26px rgba(0,0,0,.38);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+.gallery-spoiler-label::before {
+  content: '\f070';
+  color: #ff5263;
+  font-family: 'Font Awesome 6 Free';
+  font-size: 1rem;
+  font-weight: 900;
+}
+.gallery-spoiler-label::after {
+  content: 'Нажмите, чтобы открыть';
+  color: rgba(255,255,255,.68);
+  font-size: .66rem;
+  font-weight: 500;
+  text-transform: none;
+}
+.gallery-item.is-spoiler:not(.is-revealed):hover .gallery-spoiler-label {
+  border-color: rgba(255,82,99,.62);
+  background: rgba(22,12,14,.9);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+.gallery-item.is-revealed .gallery-spoiler-label { display: none; }
+.gallery-item.is-spoiler:not(.is-revealed)::after { content: none; }
 .gallery-item::after {
   content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
   position: absolute; right: 12px; bottom: 12px;
@@ -442,6 +532,7 @@ body {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
+  height: -webkit-fill-available;
   z-index: 99999;
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
@@ -451,6 +542,8 @@ body {
   transform: translateZ(0);
   will-change: opacity, visibility;
   overscroll-behavior: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .gallery-lightbox.open { opacity: 1; visibility: visible; }
 .gallery-lightbox img {
@@ -511,6 +604,23 @@ body {
   .gallery-grid { gap: 8px; }
   .gallery-item { border-radius: 11px; }
   .gallery-lightbox { padding: 12px; }
+}
+@media (max-width: 600px) {
+  .gallery-spoiler-label {
+    max-width: calc(100% - 12px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    white-space: normal;
+    text-shadow: 0 2px 8px rgba(0,0,0,.9);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .gallery-item.is-spoiler:not(.is-revealed):hover .gallery-spoiler-label {
+    border-color: transparent;
+    background: transparent;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-item img, .gallery-item::after, .gallery-lightbox, .gallery-lightbox img, .gallery-close { transition: none !important; }
@@ -612,7 +722,7 @@ body.splash-locked { overflow: hidden; }
   place-items: center;
   border: 1px solid #333;
   border-radius: 10px;
-  background: rgba(212,255,66,.10);
+  background: var(--icon-tint);
   color: var(--icon-bg);
   font-size: 1rem;
 }
@@ -661,13 +771,16 @@ body.splash-locked { overflow: hidden; }
 }
 .music-btn-play:hover {
   color: #000;
-  background: #e1ff75;
-  border-color: #e1ff75;
+  background: var(--icon-bg);
+  border-color: var(--icon-bg);
+  filter: brightness(1.12);
 }
 
 @media (max-width: 600px) {
   body {
     min-height: 100svh;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
     align-items: flex-start;
   }
   .linktree-card {
@@ -677,7 +790,7 @@ body.splash-locked { overflow: hidden; }
   }
   .header-banner,
   .hero-parallax-layer {
-    height: clamp(310px, 92vw, 400px);
+    height: 310px;
   }
   .header-banner {
     border-radius: 20px 20px 0 0;
@@ -753,6 +866,9 @@ body.splash-locked { overflow: hidden; }
   .gallery-item { border-radius: 11px; }
   .gallery-lightbox { padding: 12px; }
   .gallery-lightbox img { max-width: 96vw; max-height: 78svh; border-radius: 9px; }
+  .gallery-close {
+    top: max(18px, env(safe-area-inset-top));
+  }
   .gallery-hint {
     width: calc(100% - 28px);
     bottom: max(12px, env(safe-area-inset-bottom));
@@ -763,7 +879,9 @@ body.splash-locked { overflow: hidden; }
 }
 
 @media (max-width: 380px) {
-  body { padding: 8px 7px 24px; }
+  body {
+    padding: max(8px, env(safe-area-inset-top)) 7px max(24px, env(safe-area-inset-bottom));
+  }
   .linktree-card { border-radius: 17px; }
   .header-banner,
   .hero-parallax-layer {
@@ -792,6 +910,16 @@ body.splash-locked { overflow: hidden; }
   .music-player {
     grid-template-columns: 42px minmax(0, 1fr) auto;
     min-height: 62px;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  body {
+    background: #000;
+  }
+  .gallery-lightbox {
+    height: -webkit-fill-available;
+    background: #000;
   }
 }
 

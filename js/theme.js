@@ -5,14 +5,16 @@
     const iconColor = `hsl(${h}, ${s}%, ${l}%)`;
     document.documentElement.style.setProperty('--icon-bg', iconColor);
     document.documentElement.style.setProperty('--icon-glow', `hsla(${h}, ${s}%, ${l}%, 0.25)`);
+    document.documentElement.style.setProperty('--icon-tint', `hsla(${h}, ${s}%, ${l}%, 0.1)`);
+    document.documentElement.style.setProperty('--icon-border', `hsla(${h}, ${s}%, ${l}%, 0.42)`);
     document.documentElement.style.setProperty('--glitch-1', `hsla(${h}, 100%, 65%, 0.8)`);
     document.documentElement.style.setProperty('--glitch-2', `hsla(${(h + 140) % 360}, 100%, 65%, 0.8)`);
     document.documentElement.style.setProperty('--bg-page', `hsl(${h}, 15%, 7%)`);
   };
 
   const sources = [
-    { url: 'https://avatars.githubusercontent.com/u/111198704?s=96&v=4', cors: true },
-    { url: 'https://github.com/riverya4life.png', cors: false }
+    'https://avatars.githubusercontent.com/u/111198704?s=96&v=4',
+    'assets/favicon.png'
   ];
 
   function extract(img) {
@@ -44,9 +46,9 @@
   (function tryNext(i) {
     if (i >= sources.length) return;
     const img = new Image();
-    if (sources[i].cors) img.crossOrigin = 'anonymous';
+    img.crossOrigin = 'anonymous';
     img.onload = () => { if (!extract(img)) tryNext(i + 1); };
     img.onerror = () => tryNext(i + 1);
-    img.src = sources[i].url;
+    img.src = sources[i];
   })(0);
 })();

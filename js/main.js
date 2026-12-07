@@ -77,7 +77,8 @@
   }
 
   loadTrack(currentTrack, true);
-  audio.volume = 0.05;
+
+  audio.volume = 0.1;
 
   audio.addEventListener('loadedmetadata', seekToRandomTime);
   audio.addEventListener('canplay', seekToRandomTime);
@@ -104,7 +105,18 @@
       splash.classList.add('hidden');
       document.body.classList.remove('splash-locked');
       manuallyPaused = false;
-      playTrack();
+
+      const startAfterLoad = () => {
+        audio.removeEventListener('canplay', startAfterLoad);
+        playTrack();
+      };
+
+      if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        playTrack();
+      } else {
+        audio.addEventListener('canplay', startAfterLoad);
+        audio.load();
+      }
       setTimeout(() => splash.remove(), 700);
     };
     splash.addEventListener('click', enter);

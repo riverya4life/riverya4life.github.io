@@ -28,17 +28,28 @@
     .trim();
 
   const createGalleryCard = (imageUrl, filename) => {
+    const alt = filenameToAlt(filename);
+    const isSpoiler = /nsfw/i.test(filename);
     const button = document.createElement('button');
-    button.className = 'gallery-item';
+    button.className = `gallery-item${isSpoiler ? ' is-spoiler' : ''}`;
     button.type = 'button';
-    button.setAttribute('aria-label', `Открыть: ${filenameToAlt(filename)}`);
+    button.setAttribute('aria-label', isSpoiler ? 'Показать изображение со спойлером' : `Открыть: ${alt}`);
+    button.dataset.galleryAlt = alt;
+    if (isSpoiler) button.setAttribute('aria-expanded', 'false');
     button.dataset.gallerySrc = imageUrl;
     const img = document.createElement('img');
     img.src = imageUrl;
-    img.alt = filenameToAlt(filename);
+    img.alt = isSpoiler ? 'Изображение со спойлером' : alt;
     img.loading = 'lazy';
     img.decoding = 'async';
     button.appendChild(img);
+    if (isSpoiler) {
+      const label = document.createElement('span');
+      label.className = 'gallery-spoiler-label';
+      label.textContent = 'Спойлер 18+';
+      label.setAttribute('aria-hidden', 'true');
+      button.appendChild(label);
+    }
     return button;
   };
 
@@ -120,7 +131,15 @@
   galleryGrid?.addEventListener('click', event => {
     const item = event.target.closest('.gallery-item');
     if (!item || !galleryGrid.contains(item)) return;
-    openViewer(item.dataset.gallerySrc || item.querySelector('img')?.src, item.querySelector('img')?.alt);
+    if (item.classList.contains('is-spoiler') && !item.classList.contains('is-revealed')) {
+      item.classList.add('is-revealed');
+      item.setAttribute('aria-expanded', 'true');
+      item.setAttribute('aria-label', `Открыть: ${item.dataset.galleryAlt}`);
+      const image = item.querySelector('img');
+      if (image) image.alt = item.dataset.galleryAlt;
+      return;
+    }
+    openViewer(item.dataset.gallerySrc || item.querySelector('img')?.src, item.dataset.galleryAlt || item.querySelector('img')?.alt);
   });
 
   closeBtn.addEventListener('click', closeViewer);
