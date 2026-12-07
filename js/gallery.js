@@ -3,6 +3,8 @@
   const viewer = document.getElementById('gallery-lightbox-image');
   const closeBtn = overlay?.querySelector('.gallery-close');
   if (!overlay || !viewer || !closeBtn) return;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  let previousPageState = null;
 
   const GITHUB_GALLERY = {
     owner: 'riverya4life',
@@ -80,40 +82,104 @@
   loadGitHubGallery();
 
   let zoom = 1, panX = 0, panY = 0, dragging = false, lastX = 0, lastY = 0;
+  let dragPointerId = null, pinchStartDistance = 0, pinchStartZoom = 1, suppressClickUntil = 0;
+  const activePointers = new Map();
   const minZoom = 1, maxZoom = 4;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
+  const updateViewerHeight = () => {
+    if (!overlay.classList.contains('open')) return;
+    const height = window.visualViewport?.height || window.innerHeight;
+    overlay.style.setProperty('--lightbox-height', `${Math.round(height)}px`);
+  };
+
+  const getContentBounds = () => {
+    const rect = overlay.getBoundingClientRect();
+    const style = getComputedStyle(overlay);
+    const paddingLeft = parseFloat(style.paddingLeft) || 0;
+    const paddingRight = parseFloat(style.paddingRight) || 0;
+    const paddingTop = parseFloat(style.paddingTop) || 0;
+    const paddingBottom = parseFloat(style.paddingBottom) || 0;
+    return {
+      centerX: rect.left + paddingLeft + (overlay.clientWidth - paddingLeft - paddingRight) / 2,
+      centerY: rect.top + paddingTop + (overlay.clientHeight - paddingTop - paddingBottom) / 2,
+      width: overlay.clientWidth - paddingLeft - paddingRight,
+      height: overlay.clientHeight - paddingTop - paddingBottom
+    };
+  };
+
+  const clampPan = () => {
+    const bounds = getContentBounds();
+    const maxX = Math.max(0, (viewer.offsetWidth * zoom - bounds.width) / 2);
+    const maxY = Math.max(0, (viewer.offsetHeight * zoom - bounds.height) / 2);
+    panX = clamp(panX, -maxX, maxX);
+    panY = clamp(panY, -maxY, maxY);
+  };
+
   const render = () => {
+    if (zoom <= minZoom) {
+      zoom = minZoom;
+      panX = 0;
+      panY = 0;
+    } else {
+      clampPan();
+    }
     viewer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
     overlay.classList.toggle('zoomed', zoom > 1.01);
   };
 
-  const resetZoom = () => { zoom = 1; panX = 0; panY = 0; render(); };
+  const resetZoom = () => {
+    zoom = minZoom;
+    panX = 0;
+    panY = 0;
+    render();
+  };
 
   const openViewer = (src, alt) => {
     viewer.src = src;
     viewer.alt = alt || 'Просмотр изображения';
     resetZoom();
+    previousPageState = {
+      themeColor: themeColorMeta?.content || '',
+      htmlBackground: document.documentElement.style.backgroundColor,
+      bodyBackground: document.body.style.backgroundColor,
+      htmlOverflow: document.documentElement.style.overflow,
+      bodyOverflow: document.body.style.overflow
+    };
+    document.body.classList.add('gallery-viewer-open');
+    themeColorMeta?.setAttribute('content', '#000000');
     overlay.classList.add('open');
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
     document.documentElement.style.backgroundColor = '#000';
     document.body.style.backgroundColor = '#000';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    updateViewerHeight();
   };
 
   const closeViewer = () => {
     overlay.classList.remove('open', 'zoomed', 'dragging');
+    document.body.classList.remove('gallery-viewer-open');
     resetZoom();
     viewer.src = '';
-
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-    document.documentElement.style.backgroundColor = '';
-    document.body.style.backgroundColor = '';
-
+    overlay.style.removeProperty('--lightbox-height');
+    if (previousPageState) {
+      document.documentElement.style.overflow = previousPageState.htmlOverflow;
+      document.body.style.overflow = previousPageState.bodyOverflow;
+      document.documentElement.style.backgroundColor = previousPageState.htmlBackground;
+      document.body.style.backgroundColor = previousPageState.bodyBackground;
+      if (themeColorMeta && previousPageState.themeColor) {
+        themeColorMeta.setAttribute('content', previousPageState.themeColor);
+      }
+    }
+    previousPageState = null;
+    activePointers.clear();
+    dragPointerId = null;
+    pinchStartDistance = 0;
     dragging = false;
   };
+
+  window.addEventListener('resize', updateViewerHeight);
+  window.visualViewport?.addEventListener('resize', updateViewerHeight);
 
   const zoomAt = (nextZoom, clientX, clientY) => {
     const oldZoom = zoom;
@@ -147,6 +213,7 @@
 
   viewer.addEventListener('click', e => {
     e.stopPropagation();
+    if (performance.now() < suppressClickUntil) return;
     if (zoom > 1.01) resetZoom();
     else zoomAt(2, e.clientX, e.clientY);
   });
@@ -154,24 +221,87 @@
   overlay.addEventListener('wheel', e => {
     if (!overlay.classList.contains('open')) return;
     e.preventDefault();
-    const step = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    const step = e.deltaY < 0 ? 1.2 : 1 / 1.2;
     zoomAt(zoom * step, e.clientX, e.clientY);
   }, { passive: false });
 
   viewer.addEventListener('pointerdown', e => {
-    if (zoom <= 1.01 || e.button !== 0) return;
-    dragging = true; lastX = e.clientX; lastY = e.clientY;
-    viewer.setPointerCapture?.(e.pointerId); overlay.classList.add('dragging'); e.preventDefault();
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+    try { viewer.setPointerCapture(e.pointerId); } catch {}
+
+    const touches = [...activePointers.values()].filter(pointer => pointer.type === 'touch');
+    if (touches.length >= 2) {
+      const [first, second] = touches;
+      pinchStartDistance = Math.hypot(second.x - first.x, second.y - first.y);
+      pinchStartZoom = zoom;
+      dragging = false;
+      dragPointerId = null;
+      overlay.classList.remove('dragging');
+      e.preventDefault();
+    } else if (zoom > 1.01) {
+      dragging = true;
+      dragPointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      overlay.classList.add('dragging');
+      e.preventDefault();
+    }
   });
 
   viewer.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    panX += e.clientX - lastX; panY += e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY; render();
+    const pointer = activePointers.get(e.pointerId);
+    if (!pointer) return;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+
+    const touches = [...activePointers.values()].filter(activePointer => activePointer.type === 'touch');
+    if (touches.length >= 2 && pinchStartDistance > 0) {
+      const [first, second] = touches;
+      const distance = Math.hypot(second.x - first.x, second.y - first.y);
+      const centerX = (first.x + second.x) / 2;
+      const centerY = (first.y + second.y) / 2;
+      zoomAt(pinchStartZoom * distance / pinchStartDistance, centerX, centerY);
+      suppressClickUntil = performance.now() + 400;
+      e.preventDefault();
+      return;
+    }
+
+    if (!dragging || dragPointerId !== e.pointerId) return;
+    const deltaX = e.clientX - lastX;
+    const deltaY = e.clientY - lastY;
+    if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+      suppressClickUntil = performance.now() + 400;
+    }
+    panX += deltaX;
+    panY += deltaY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    render();
+    e.preventDefault();
   });
 
-  const stopDrag = () => { dragging = false; overlay.classList.remove('dragging'); };
-  viewer.addEventListener('pointerup', stopDrag);
-  viewer.addEventListener('pointercancel', stopDrag);
+  const stopPointer = e => {
+    activePointers.delete(e.pointerId);
+    if (dragPointerId === e.pointerId) {
+      dragging = false;
+      dragPointerId = null;
+    }
+    if (pinchStartDistance > 0) {
+      pinchStartDistance = 0;
+      suppressClickUntil = performance.now() + 400;
+      const remainingTouch = [...activePointers.entries()].find(([, pointer]) => pointer.type === 'touch');
+      if (remainingTouch && zoom > 1.01) {
+        dragPointerId = remainingTouch[0];
+        dragging = true;
+        lastX = remainingTouch[1].x;
+        lastY = remainingTouch[1].y;
+      }
+    }
+    overlay.classList.toggle('dragging', dragging);
+  };
+  viewer.addEventListener('pointerup', stopPointer);
+  viewer.addEventListener('pointercancel', stopPointer);
+  viewer.addEventListener('load', render);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeViewer(); });
 })();

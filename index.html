@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1a1a1a">
+  <meta name="theme-color" content="#100d12">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
@@ -31,15 +31,16 @@
   <title>riverya4fvckcvnt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.pinimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261212">
+  <link rel="stylesheet" href="style.css?v=20261207-15">
 
-  <script src="js/theme.js" defer></script>
+  <script src="js/theme.js?v=20261207-8" defer></script>
   <script src="js/i18n.js" defer></script>
-  <script src="js/gallery.js" defer></script>
-  <script src="js/parallax.js" defer></script>
-  <script src="js/main.js?v=20261218" defer></script>
+  <script src="js/gallery.js?v=20261207-8" defer></script>
+  <script src="js/parallax.js?v=20261207-2" defer></script>
+  <script src="js/main.js?v=20261207-mobile-1" defer></script>
 </head>
 <body class="splash-locked">
 
@@ -54,7 +55,7 @@
       <div class="hero-parallax-layer" id="hero-parallax">
         <img
           class="hero-img"
-          src="https://github.com/riverya4life.png"
+          data-fallback-src="assets/sewerslvt.png"
           alt="riverya4life"
           loading="eager"
           decoding="async"
@@ -187,10 +188,25 @@
       <!-- Контент: Обо мне -->
       <div id="tab-about" class="tab-content">
         <div class="about-text">
-          <p data-i18n="about_p1">Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.</p>
-          <p data-i18n="about_p2">В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.</p>
-          <p data-i18n="about_p3">Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.</p>
-          <p data-i18n="about_p4">Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).</p>
+          <section class="about-group">
+            <h3 class="about-heading" data-i18n="about_heading_work">Разработка</h3>
+            <p data-i18n="about_p1">Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.</p>
+            <p data-i18n="about_p2">В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.</p>
+            <p data-i18n="about_p3">Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.</p>
+            <p data-i18n="about_p4">Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).</p>
+          </section>
+          <section class="about-group">
+            <h3 class="about-heading" data-i18n="about_heading_music">Музыка</h3>
+            <p data-i18n="about_p5">Слушаю Sewerslvt (ныне Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit и похожих исполнителей.</p>
+          </section>
+          <section class="about-group">
+            <h3 class="about-heading" data-i18n="about_heading_creative">Творчество</h3>
+            <p data-i18n="about_p6">Помимо программирования и его изучения, создаю сценки в Koikatsu и делаю контент для TikTok и Instagram.</p>
+          </section>
+          <section class="about-group about-group-note">
+            <h3 class="about-heading" data-i18n="about_heading_attitude">Отношение</h3>
+            <p data-i18n="about_p7">Не стоит осуждать людей за то, что они слушают, или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут.</p>
+          </section>
         </div>
 
         <div class="about-media-row">

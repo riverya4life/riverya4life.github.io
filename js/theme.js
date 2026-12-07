@@ -1,15 +1,18 @@
 (() => {
-  window.applyAccent = function(h, sat) {
-    const s = Math.min(100, Math.max(70, sat * 100 + 30));
-    const l = 65;
-    const iconColor = `hsl(${h}, ${s}%, ${l}%)`;
+  const accentHue = 345;
+  const accentSaturation = 29;
+  const accentLightness = 38;
+  const pageColor = '#100d12';
+
+  window.applyAccent = function() {
+    const iconColor = `hsl(${accentHue}, ${accentSaturation}%, ${accentLightness}%)`;
     document.documentElement.style.setProperty('--icon-bg', iconColor);
-    document.documentElement.style.setProperty('--icon-glow', `hsla(${h}, ${s}%, ${l}%, 0.25)`);
-    document.documentElement.style.setProperty('--icon-tint', `hsla(${h}, ${s}%, ${l}%, 0.1)`);
-    document.documentElement.style.setProperty('--icon-border', `hsla(${h}, ${s}%, ${l}%, 0.42)`);
-    document.documentElement.style.setProperty('--glitch-1', `hsla(${h}, 100%, 65%, 0.8)`);
-    document.documentElement.style.setProperty('--glitch-2', `hsla(${(h + 140) % 360}, 100%, 65%, 0.8)`);
-    document.documentElement.style.setProperty('--bg-page', `hsl(${h}, 15%, 7%)`);
+    document.documentElement.style.setProperty('--icon-glow', `hsla(${accentHue}, ${accentSaturation}%, ${accentLightness}%, 0.16)`);
+    document.documentElement.style.setProperty('--icon-tint', `hsla(${accentHue}, ${accentSaturation}%, ${accentLightness}%, 0.08)`);
+    document.documentElement.style.setProperty('--icon-border', `hsla(${accentHue}, ${accentSaturation}%, ${accentLightness}%, 0.34)`);
+    document.documentElement.style.setProperty('--glitch-1', 'hsla(345, 31%, 44%, 0.45)');
+    document.documentElement.style.setProperty('--glitch-2', 'hsla(320, 24%, 38%, 0.4)');
+    document.documentElement.style.setProperty('--bg-page', pageColor);
   };
 
   const sources = [

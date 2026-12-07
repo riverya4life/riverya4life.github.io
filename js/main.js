@@ -15,11 +15,17 @@
   });
 
   const splash = document.getElementById('splash');
+  const isMobile = window.matchMedia('(max-width: 600px)').matches;
   const audio = document.getElementById('music-audio');
   const player = document.getElementById('music-player');
   const title = document.getElementById('music-title');
   const toggle = document.getElementById('music-toggle');
   const icon = document.getElementById('music-icon');
+
+  if (isMobile) {
+    player?.remove();
+    audio?.remove();
+  }
 
   const playlist = [
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames%20-%20Cynthoni.mp3', title: 'Cynthoni Of Flames — Cynthoni' },
@@ -76,26 +82,27 @@
     }
   }
 
-  loadTrack(currentTrack, true);
+  if (!isMobile) {
+    loadTrack(currentTrack, true);
+    audio.volume = 0.1;
 
-  audio.volume = 0.1;
+    audio.addEventListener('loadedmetadata', seekToRandomTime);
+    audio.addEventListener('canplay', seekToRandomTime);
 
-  audio.addEventListener('loadedmetadata', seekToRandomTime);
-  audio.addEventListener('canplay', seekToRandomTime);
+    toggle.addEventListener('click', () => {
+      if (audio.paused) {
+        manuallyPaused = false;
+        playTrack();
+      } else {
+        manuallyPaused = true;
+        pauseTrack();
+      }
+    });
 
-  toggle.addEventListener('click', () => {
-    if (audio.paused) {
-      manuallyPaused = false;
-      playTrack();
-    } else {
-      manuallyPaused = true;
-      pauseTrack();
-    }
-  });
-
-  document.getElementById('music-prev').addEventListener('click', () => changeTrack(-1));
-  document.getElementById('music-next').addEventListener('click', () => changeTrack(1));
-  audio.addEventListener('ended', () => changeTrack(1));
+    document.getElementById('music-prev').addEventListener('click', () => changeTrack(-1));
+    document.getElementById('music-next').addEventListener('click', () => changeTrack(1));
+    audio.addEventListener('ended', () => changeTrack(1));
+  }
 
   if (splash) {
     let entered = false;
@@ -104,18 +111,20 @@
       entered = true;
       splash.classList.add('hidden');
       document.body.classList.remove('splash-locked');
-      manuallyPaused = false;
+      if (!isMobile) {
+        manuallyPaused = false;
 
-      const startAfterLoad = () => {
-        audio.removeEventListener('canplay', startAfterLoad);
-        playTrack();
-      };
+        const startAfterLoad = () => {
+          audio.removeEventListener('canplay', startAfterLoad);
+          playTrack();
+        };
 
-      if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-        playTrack();
-      } else {
-        audio.addEventListener('canplay', startAfterLoad);
-        audio.load();
+        if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+          playTrack();
+        } else {
+          audio.addEventListener('canplay', startAfterLoad);
+          audio.load();
+        }
       }
       setTimeout(() => splash.remove(), 700);
     };
@@ -128,8 +137,10 @@
     });
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && !audio.paused) pauseTrack();
-    else if (!document.hidden && !manuallyPaused) playTrack();
-  });
+  if (!isMobile) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !audio.paused) pauseTrack();
+      else if (!document.hidden && !manuallyPaused) playTrack();
+    });
+  }
 })();

@@ -24,10 +24,17 @@
       project_fistashkin_desc: "Discord bot with economy, lite-moderation, and entertainment features.",
       project_waveform_desc: "Oscillogram of PC system audio (WASAPI loopback) in a modern dark-themed interface.",
 
+      about_heading_work: "Development",
+      about_heading_music: "Music",
+      about_heading_creative: "Creative work",
+      about_heading_attitude: "Perspective",
       about_p1: "I’m interested in developing, moderating and creating interesting projects for communities.",
       about_p2: "In my free time I study new languages, such as C++, JavaScript and Lua.",
       about_p3: "I’m working on FistashkinBot for Discord, and I also write scripts for GTA: SAMP.",
-      about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro)."
+      about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro).",
+      about_p5: "I listen to Sewerslvt (now Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit, and similar artists.",
+      about_p6: "Alongside programming and learning, I create scenes in Koikatsu and make content for TikTok and Instagram.",
+      about_p7: "Don’t judge people for what they listen to, who they listen to, or for getting a genre wrong — Sewerslvt/Cynthoni fans will understand."
     },
     ru: {
       meta_title: "riverya4fvckcvnt",
@@ -53,10 +60,17 @@
       project_fistashkin_desc: "Discord-бот с экономикой, lite-модерацией и развлекательными функциями.",
       project_waveform_desc: "Осциллограмма системного звука ПК (WASAPI loopback) в современном тёмном интерфейсе.",
 
+      about_heading_work: "Разработка",
+      about_heading_music: "Музыка",
+      about_heading_creative: "Творчество",
+      about_heading_attitude: "Отношение",
       about_p1: "Мне интересно разрабатывать, модерировать и создавать интересные проекты для сообществ.",
       about_p2: "В свободное время изучаю новые языки, такие как C++, JavaScript и Lua.",
       about_p3: "Работаю над FistashkinBot для Discord, а также пишу скрипты для GTA: SAMP.",
-      about_p4: "Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro)."
+      about_p4: "Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).",
+      about_p5: "Слушаю Sewerslvt (ныне Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit и похожих исполнителей.",
+      about_p6: "Помимо программирования и его изучения, создаю сценки в Koikatsu и делаю контент для TikTok и Instagram.",
+      about_p7: "Не стоит осуждать людей за то, что они слушают, кого они слушают или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут."
     },
     uk: {
       meta_title: "riverya4fvckcvnt",
@@ -82,10 +96,17 @@
       project_fistashkin_desc: "Discord-бот з економікою, lite-модерацією та розважальними функціями.",
       project_waveform_desc: "Осцилограма системного звуку ПК (WASAPI loopback) у сучасному темному інтерфейсі.",
 
+      about_heading_work: "Розробка",
+      about_heading_music: "Музика",
+      about_heading_creative: "Творчість",
+      about_heading_attitude: "Погляд",
       about_p1: "Мені цікаво розробляти, модерувати та створювати цікаві проєкти для спільнот.",
       about_p2: "У вільний час вивчаю нові мови, такі як C++, JavaScript та Lua.",
       about_p3: "Працюю над FistashkinBot для Discord, а також пишу скрипти для GTA: SAMP.",
-      about_p4: "Цікавий факт: я верифікований розробник ботів у Discord і реверс-інженер (використовую IDA Pro)."
+      about_p4: "Цікавий факт: я верифікований розробник ботів у Discord і реверс-інженер (використовую IDA Pro).",
+      about_p5: "Слухаю Sewerslvt (нині Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit та схожих виконавців.",
+      about_p6: "Окрім програмування та його вивчення, створюю сценки в Koikatsu і роблю контент для TikTok та Instagram.",
+      about_p7: "Не варто засуджувати людей за те, що вони слухають і кого саме слухають, або за неточне визначення жанру — фанати Sewerslvt/Cynthoni зрозуміють."
     }
   };
 
