@@ -33,10 +33,15 @@
   }
 
   const playlist = [
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames%20-%20Cynthoni.mp3', title: 'Cynthoni Of Flames — Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lexapro%20Doesn_t%20Work%20-%20Cynthoni.mp3', title: 'Lexapro Doesn_t Work — Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove%20-%20Sewerslvt.mp3', title: 'Newlove — Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Pretty%20Cvnt%20-%20Sewerslvt.mp3', title: 'Pretty Cvnt — Sewerslvt' }
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Blooming%20Iridescent%20Flower.mp3', title: 'Blooming Iridescent Flower' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames.mp3', title: 'Cynthoni Of Flames' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Existing%20Everywhere.mp3', title: 'Existing Everywhere' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Looming_Sorrow_Descent.mp3', title: 'Looming Sorrow Descent' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lychee%20Ice.mp3', title: 'Lychee Ice' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove.mp3', title: 'Newlove' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Pretty%20Cvnt.mp3', title: 'Pretty Cvnt' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Shut%20Your%20Bitch%20Ass%20Up_%20PROLAPSE%20OF%20THE%20MIND.mp3', title: 'Shut Your Bitch Ass Up — PROLAPSE OF THE MIND' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/sick%2C%20twisted%2C%20demented.mp3', title: 'sick, twisted, demented' },
   ];
 
   let currentTrack = 0;
