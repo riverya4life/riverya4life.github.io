@@ -36,6 +36,7 @@
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Blooming%20Iridescent%20Flower.mp3', title: 'Blooming Iridescent Flower' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames.mp3', title: 'Cynthoni Of Flames' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Existing%20Everywhere.mp3', title: 'Existing Everywhere' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lexapro%20Doesn_t%20Work.mp3', title: 'Lexapro Doesn\'t Work' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Looming_Sorrow_Descent.mp3', title: 'Looming Sorrow Descent' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lychee%20Ice.mp3', title: 'Lychee Ice' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove.mp3', title: 'Newlove' },
