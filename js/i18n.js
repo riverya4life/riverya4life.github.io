@@ -3,10 +3,14 @@
     en: {
       meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Subscribe",
-      bio: "Python & Lua Developer. I build Discord bots and GTA: SAMP scripts.",
+      bio: "Digital content creator",
       tab_links: "Links",
       tab_projects: "Projects",
-      tab_gallery: "Gallery",
+      tab_gallery: "Gallery / Content",
+      content_sfw: "SFW",
+      content_nsfw: "NSFW",
+      content_memes: "Memes",
+      content_empty: "No images in this category yet.",
       tab_about: "About me",
       gallery_hint: "Click an image to zoom · Mouse wheel — zoom · Esc — close",
       gallery_hint_mobile: "Swipe — pan · Tap — zoom · Tap outside — close",
@@ -34,15 +38,59 @@
       about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro).",
       about_p5: "I listen to Sewerslvt (now Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit, and similar artists.",
       about_p6: "Alongside programming and learning, I create scenes in Koikatsu and make content for TikTok and Instagram.",
-      about_p7: "Don’t judge people for what they listen to, who they listen to, or for getting a genre wrong — Sewerslvt/Cynthoni fans will understand."
+      about_p7: "Don’t judge people for what they listen to, who they listen to, or for getting a genre wrong — Sewerslvt/Cynthoni fans will understand.",
+
+      meta_description: "Python and Lua developer. Projects, links, socials and gallery of riverya4life.",
+      og_image_alt: "riverya4life avatar",
+      aria_language: "Language",
+      aria_share: "Share",
+      gallery_filter_label: "Content categories",
+      gallery_open_image: "Open gallery image",
+      gallery_open: "Open: {alt}",
+      gallery_fb_alt_1: "Circuit board",
+      gallery_fb_alt_2: "Developer workspace",
+      gallery_fb_alt_3: "Code on a screen",
+      gallery_fb_alt_4: "Programming",
+      gallery_fb_alt_5: "Code and editor",
+      gallery_fb_alt_6: "Project development",
+      spoiler_label: "Spoiler 18+",
+      spoiler_hint: "Click to open",
+      spoiler_show: "Show spoiler image",
+      spoiler_image_alt: "Spoiler image",
+      gallery_loading: "Loading images from GitHub…",
+      gallery_err_404: "Repository or folder not found.",
+      gallery_err_api: "GitHub API: {status}",
+      gallery_err_not_folder: "The specified path must point to a folder.",
+      gallery_err_no_images: "The selected folder has no supported images.",
+      gallery_load_failed: "Failed to load the gallery: {error} Showing fallback images.",
+      lightbox_image: "Image viewer",
+      lightbox_close: "Close gallery",
+      lightbox_prev: "Previous image",
+      lightbox_next: "Next image",
+      discord_widget_label: "Open Discord server",
+      discord_widget_alt: "riverya4life Discord widget",
+      music_player_label: "Music player",
+      music_loading: "Loading...",
+      music_prev: "Previous track",
+      music_next: "Next track",
+      music_play: "Play",
+      music_pause: "Pause",
+      consent_title: "Age warning",
+      consent_text: "This tab contains age-restricted material, including nudity and explicit scenes of a sexual nature. By entering this tab, my friend, you consent to viewing explicit material.",
+      consent_accept: "Yes - Let's go :)",
+      consent_decline: "No - I'm scared"
     },
     ru: {
       meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Подписаться",
-      bio: "Python и Lua разработчик. Создаю Discord-ботов и скрипты для GTA: SAMP.",
+      bio: "Автор цифрового контента",
       tab_links: "Ссылки",
       tab_projects: "Проекты",
-      tab_gallery: "Галерея",
+      tab_gallery: "Галерея / Контент",
+      content_sfw: "SFW",
+      content_nsfw: "NSFW",
+      content_memes: "Мемы",
+      content_empty: "В этой категории пока нет изображений.",
       tab_about: "Обо мне",
       gallery_hint: "Клик по изображению — увеличить · Колесо мыши — масштаб · Esc — закрыть",
       gallery_hint_mobile: "Свайп — перемещение · Тап — масштаб · Тап вне фото — закрыть",
@@ -70,7 +118,47 @@
       about_p4: "Факт обо мне: я верифицированный разработчик ботов в Discord и реверс-инженер (использую IDA Pro).",
       about_p5: "Слушаю Sewerslvt (ныне Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit и похожих исполнителей.",
       about_p6: "Помимо программирования и его изучения, создаю сценки в Koikatsu и делаю контент для TikTok и Instagram.",
-      about_p7: "Не стоит осуждать людей за то, что они слушают, кого они слушают или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут."
+      about_p7: "Не стоит осуждать людей за то, что они слушают, кого они слушают или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут.",
+
+      meta_description: "Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.",
+      og_image_alt: "Аватар riverya4life",
+      aria_language: "Язык",
+      aria_share: "Поделиться",
+      gallery_filter_label: "Категории контента",
+      gallery_open_image: "Открыть изображение галереи",
+      gallery_open: "Открыть: {alt}",
+      gallery_fb_alt_1: "Электронная плата",
+      gallery_fb_alt_2: "Рабочее место разработчика",
+      gallery_fb_alt_3: "Код на экране",
+      gallery_fb_alt_4: "Программирование",
+      gallery_fb_alt_5: "Код и редактор",
+      gallery_fb_alt_6: "Разработка проекта",
+      spoiler_label: "Спойлер 18+",
+      spoiler_hint: "Нажмите, чтобы открыть",
+      spoiler_show: "Показать изображение со спойлером",
+      spoiler_image_alt: "Изображение со спойлером",
+      gallery_loading: "Загружаю изображения из GitHub…",
+      gallery_err_404: "Репозиторий или папка не найдены.",
+      gallery_err_api: "GitHub API: {status}",
+      gallery_err_not_folder: "Указанный путь должен вести к папке.",
+      gallery_err_no_images: "В выбранной папке нет поддерживаемых изображений.",
+      gallery_load_failed: "Не удалось загрузить галерею: {error} Показаны резервные изображения.",
+      lightbox_image: "Просмотр изображения",
+      lightbox_close: "Закрыть галерею",
+      lightbox_prev: "Предыдущее изображение",
+      lightbox_next: "Следующее изображение",
+      discord_widget_label: "Открыть Discord-сервер",
+      discord_widget_alt: "Discord виджет riverya4life",
+      music_player_label: "Музыкальный плеер",
+      music_loading: "Загрузка...",
+      music_prev: "Предыдущий трек",
+      music_next: "Следующий трек",
+      music_play: "Воспроизвести",
+      music_pause: "Пауза",
+      consent_title: "Возрастное предупреждение",
+      consent_text: "Данная вкладка содержит материалы с возрастными ограничениями, включая обнаженные части тела и откровенные сцены сексуального характера. Заходя на вкладку, ты, друг мой, даешь согласие на просмотр материалов откровенного характера.",
+      consent_accept: "Да - Давай :)",
+      consent_decline: "Нет - Мне страшно"
     },
     uk: {
       meta_title: "riverya4fvckcvnt",
@@ -78,7 +166,11 @@
       bio: "Python та Lua розробник. Створюю Discord-ботів та скрипти для GTA: SAMP.",
       tab_links: "Посилання",
       tab_projects: "Проєкти",
-      tab_gallery: "Галерея",
+      tab_gallery: "Галерея / Контент",
+      content_sfw: "SFW",
+      content_nsfw: "NSFW",
+      content_memes: "Меми",
+      content_empty: "У цій категорії поки немає зображень.",
       tab_about: "Про мене",
       gallery_hint: "Натисніть на зображення, щоб збільшити · Колесо миші — масштаб · Esc — закрити",
       gallery_hint_mobile: "Свайп — переміщення · Тап — масштаб · Тап поза фото — закрити",
@@ -106,7 +198,47 @@
       about_p4: "Цікавий факт: я верифікований розробник ботів у Discord і реверс-інженер (використовую IDA Pro).",
       about_p5: "Слухаю Sewerslvt (нині Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit та схожих виконавців.",
       about_p6: "Окрім програмування та його вивчення, створюю сценки в Koikatsu і роблю контент для TikTok та Instagram.",
-      about_p7: "Не варто засуджувати людей за те, що вони слухають і кого саме слухають, або за неточне визначення жанру — фанати Sewerslvt/Cynthoni зрозуміють."
+      about_p7: "Не варто засуджувати людей за те, що вони слухають і кого саме слухають, або за неточне визначення жанру — фанати Sewerslvt/Cynthoni зрозуміють.",
+
+      meta_description: "Python та Lua розробник. Проєкти, посилання, соцмережі та галерея riverya4life.",
+      og_image_alt: "Аватар riverya4life",
+      aria_language: "Мова",
+      aria_share: "Поділитися",
+      gallery_filter_label: "Категорії контенту",
+      gallery_open_image: "Відкрити зображення галереї",
+      gallery_open: "Відкрити: {alt}",
+      gallery_fb_alt_1: "Електронна плата",
+      gallery_fb_alt_2: "Робоче місце розробника",
+      gallery_fb_alt_3: "Код на екрані",
+      gallery_fb_alt_4: "Програмування",
+      gallery_fb_alt_5: "Код і редактор",
+      gallery_fb_alt_6: "Розробка проєкту",
+      spoiler_label: "Спойлер 18+",
+      spoiler_hint: "Натисніть, щоб відкрити",
+      spoiler_show: "Показати зображення зі спойлером",
+      spoiler_image_alt: "Зображення зі спойлером",
+      gallery_loading: "Завантажую зображення з GitHub…",
+      gallery_err_404: "Репозиторій або папку не знайдено.",
+      gallery_err_api: "GitHub API: {status}",
+      gallery_err_not_folder: "Вказаний шлях має вести до папки.",
+      gallery_err_no_images: "У вибраній папці немає підтримуваних зображень.",
+      gallery_load_failed: "Не вдалося завантажити галерею: {error} Показано резервні зображення.",
+      lightbox_image: "Перегляд зображення",
+      lightbox_close: "Закрити галерею",
+      lightbox_prev: "Попереднє зображення",
+      lightbox_next: "Наступне зображення",
+      discord_widget_label: "Відкрити Discord-сервер",
+      discord_widget_alt: "Discord віджет riverya4life",
+      music_player_label: "Музичний плеєр",
+      music_loading: "Завантаження...",
+      music_prev: "Попередній трек",
+      music_next: "Наступний трек",
+      music_play: "Відтворити",
+      music_pause: "Пауза",
+      consent_title: "Вікове попередження",
+      consent_text: "Ця вкладка містить матеріали з віковими обмеженнями, включно з оголеними частинами тіла та відвертими сценами сексуального характеру. Заходячи на вкладку, ти, друже мій, даєш згоду на перегляд матеріалів відвертого характеру.",
+      consent_accept: "Так - Давай :)",
+      consent_decline: "Ні - Мені страшно"
     }
   };
 
@@ -149,6 +281,25 @@
 
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", pack.meta_title);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", pack.meta_title);
+
+    [
+      ['meta[name="description"]', pack.meta_description],
+      ['meta[property="og:description"]', pack.meta_description],
+      ['meta[name="twitter:description"]', pack.meta_description],
+      ['meta[property="og:image:alt"]', pack.og_image_alt],
+    ].forEach(([selector, value]) => {
+      if (value) document.querySelector(selector)?.setAttribute("content", value);
+    });
+
+    // Атрибуты: data-i18n-attrs="aria-label:ключ,title:ключ,alt:ключ"
+    document.querySelectorAll("[data-i18n-attrs]").forEach((el) => {
+      el.dataset.i18nAttrs.split(",").forEach((pair) => {
+        const [attr, key] = pair.split(":").map((s) => s.trim());
+        if (attr && key && key in pack) el.setAttribute(attr, pack[key]);
+      });
+    });
+
+    document.dispatchEvent(new CustomEvent("i18n:change", { detail: { lang } }));
   }
 
   function translatePageAnimated(lang, afterUpdate) {
@@ -245,6 +396,18 @@
       if (e.key === "Escape") toggleLangMenu(false);
     });
   }
+
+  // Перевод строки из JS: i18n.t('ключ', { подстановка: значение })
+  function t(key, vars) {
+    const lang = document.documentElement.dataset.lang || DEFAULT_LANG;
+    let str = translations[lang]?.[key] ?? translations[DEFAULT_LANG]?.[key] ?? key;
+    if (vars) str = str.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? vars[name] : m));
+    return str;
+  }
+  window.i18n = {
+    t,
+    get lang() { return document.documentElement.dataset.lang || DEFAULT_LANG; },
+  };
 
   initLanguageSwitcher();
   setLanguage(detectLanguage(), { animate: false });

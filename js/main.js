@@ -1,4 +1,8 @@
 (() => {
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
   function switchTab(tabId) {
     document.querySelectorAll('.tab').forEach((tab) => {
       const active = tab.dataset.tab === tabId;
@@ -14,6 +18,7 @@
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   });
 
+  const t = (key) => (window.i18n ? window.i18n.t(key) : key);
   const splash = document.getElementById('splash');
   const isMobile = window.matchMedia('(max-width: 600px)').matches;
   const audio = document.getElementById('music-audio');
@@ -47,27 +52,35 @@
     initialRandomStartPending = false;
   }
 
+  function updateToggleLabel() {
+    if (!toggle || !audio) return;
+    const label = t(audio.paused ? 'music_play' : 'music_pause');
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+  document.addEventListener('i18n:change', updateToggleLabel);
+  updateToggleLabel();
+
   function loadTrack(index, randomStart = false) {
     const track = playlist[index];
     initialRandomStartPending = randomStart;
     audio.src = track.src;
     audio.load();
+    title.removeAttribute('data-i18n');
     title.textContent = track.title;
   }
 
   function playTrack() {
     audio.play().then(() => {
       icon.className = 'fas fa-pause';
-      toggle.setAttribute('aria-label', 'Пауза');
-      toggle.title = 'Пауза';
+      updateToggleLabel();
     }).catch(() => {});
   }
 
   function pauseTrack() {
     audio.pause();
     icon.className = 'fas fa-play';
-    toggle.setAttribute('aria-label', 'Воспроизвести');
-    toggle.title = 'Воспроизвести';
+    updateToggleLabel();
   }
 
   function changeTrack(direction) {
