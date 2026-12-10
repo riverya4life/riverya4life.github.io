@@ -1,7 +1,55 @@
 (() => {
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+  function updateSafeAreas() {
+    if (!tg) return;
+    const safeTop = tg.safeAreaInset?.top || 0;
+    const contentTop = tg.contentSafeAreaInset?.top || 0;
+    const totalTop = safeTop + contentTop;
+    document.documentElement.style.setProperty('--tg-safe-top', `${safeTop}px`);
+    document.documentElement.style.setProperty('--tg-content-top', `${contentTop}px`);
+    if (totalTop > 0) {
+      document.body.style.paddingTop = `${totalTop}px`;
+    }
+  }
+
+  function requestTgFullscreen() {
+    if (!tg) return;
+    try {
+      tg.expand?.();
+      if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function') {
+        tg.requestFullscreen();
+      }
+    } catch (_) {}
+    setTimeout(updateSafeAreas, 100);
+    setTimeout(updateSafeAreas, 350);
+  }
+
+  if (tg) {
+    tg.ready();
+    requestTgFullscreen();
+    tg.setHeaderColor?.('#0b0b0f');
+    tg.setBackgroundColor?.('#0b0b0f');
+    tg.disableVerticalSwipes?.();
+
+    updateSafeAreas();
+    tg.onEvent?.('safeAreaChanged', updateSafeAreas);
+    tg.onEvent?.('contentSafeAreaChanged', updateSafeAreas);
+    tg.onEvent?.('fullscreenChanged', updateSafeAreas);
+  }
+
   document.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
+
+  function syncTgBackButton(tabId) {
+    if (!tg?.BackButton) return;
+    if (tabId && tabId !== 'links') {
+      tg.BackButton.show();
+    } else {
+      tg.BackButton.hide();
+    }
+  }
 
   function switchTab(tabId) {
     document.querySelectorAll('.tab').forEach((tab) => {
@@ -12,10 +60,21 @@
     document.querySelectorAll('.tab-content').forEach((content) => {
       content.classList.toggle('active', content.id === `tab-${tabId}`);
     });
+    syncTgBackButton(tabId);
+  }
+
+  if (tg?.BackButton) {
+    tg.BackButton.onClick(() => {
+      switchTab('links');
+    });
+    syncTgBackButton('links');
   }
 
   document.querySelectorAll('.tab[data-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    tab.addEventListener('click', () => {
+      requestTgFullscreen();
+      switchTab(tab.dataset.tab);
+    });
   });
 
   const t = (key) => (window.i18n ? window.i18n.t(key) : key);
@@ -128,6 +187,8 @@
     const enter = () => {
       if (entered) return;
       entered = true;
+      requestTgFullscreen();
+      tg?.HapticFeedback?.impactOccurred('light');
       splash.classList.add('hidden');
       document.body.classList.remove('splash-locked');
       if (!isMobile) {
@@ -154,6 +215,8 @@
         enter();
       }
     });
+  } else {
+    document.addEventListener('click', requestTgFullscreen, { once: true });
   }
 
   if (!isMobile) {
