@@ -1,24 +1,31 @@
 (() => {
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  const isMobile = window.matchMedia('(max-width: 600px)').matches;
+  const tgPlatform = tg?.platform || '';
+  const isMobileTg = tgPlatform === 'ios' || tgPlatform === 'android';
 
   function updateSafeAreas() {
     if (!tg) return;
-    const safeTop = tg.safeAreaInset?.top || 0;
-    const contentTop = tg.contentSafeAreaInset?.top || 0;
+    const safeTop = isMobileTg ? (tg.safeAreaInset?.top || 0) : 0;
+    const contentTop = isMobileTg ? (tg.contentSafeAreaInset?.top || 0) : 0;
     const totalTop = safeTop + contentTop;
     document.documentElement.style.setProperty('--tg-safe-top', `${safeTop}px`);
     document.documentElement.style.setProperty('--tg-content-top', `${contentTop}px`);
-    if (totalTop > 0) {
-      document.body.style.paddingTop = `${totalTop}px`;
-    }
+    document.body.style.paddingTop = totalTop > 0 ? `${totalTop}px` : '';
   }
 
-  function requestTgFullscreen() {
+  function applyTelegramViewport() {
     if (!tg) return;
     try {
-      tg.expand?.();
-      if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function') {
-        tg.requestFullscreen();
+      if (isMobileTg) {
+        tg.expand?.();
+        if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function') {
+          tg.requestFullscreen();
+        }
+      } else {
+        if (tg.isFullscreen && typeof tg.exitFullscreen === 'function') {
+          tg.exitFullscreen();
+        }
       }
     } catch (_) {}
     setTimeout(updateSafeAreas, 100);
@@ -27,10 +34,12 @@
 
   if (tg) {
     tg.ready();
-    requestTgFullscreen();
+    applyTelegramViewport();
     tg.setHeaderColor?.('#0b0b0f');
     tg.setBackgroundColor?.('#0b0b0f');
-    tg.disableVerticalSwipes?.();
+    if (isMobileTg) {
+      tg.disableVerticalSwipes?.();
+    }
 
     updateSafeAreas();
     tg.onEvent?.('safeAreaChanged', updateSafeAreas);
@@ -72,14 +81,13 @@
 
   document.querySelectorAll('.tab[data-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      requestTgFullscreen();
+      if (isMobileTg) applyTelegramViewport();
       switchTab(tab.dataset.tab);
     });
   });
 
   const t = (key) => (window.i18n ? window.i18n.t(key) : key);
   const splash = document.getElementById('splash');
-  const isMobile = window.matchMedia('(max-width: 600px)').matches;
   const audio = document.getElementById('music-audio');
   const player = document.getElementById('music-player');
   const title = document.getElementById('music-title');
@@ -187,7 +195,7 @@
     const enter = () => {
       if (entered) return;
       entered = true;
-      requestTgFullscreen();
+      if (isMobileTg) applyTelegramViewport();
       tg?.HapticFeedback?.impactOccurred('light');
       splash.classList.add('hidden');
       document.body.classList.remove('splash-locked');
@@ -215,8 +223,8 @@
         enter();
       }
     });
-  } else {
-    document.addEventListener('click', requestTgFullscreen, { once: true });
+  } else if (isMobileTg) {
+    document.addEventListener('click', applyTelegramViewport, { once: true });
   }
 
   if (!isMobile) {
