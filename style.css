@@ -50,17 +50,17 @@ body.gallery-viewer-open .linktree-card {
 }
 
 .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-.lang-option:hover, .social-icon:hover, .tab:hover, .content-filter-btn:hover,
+.lang-option:hover, .social-icon:hover, .tab:hover, .content-filter-btn:not(:disabled):hover,
 .rich-link:hover, .tech-tag:hover,
 .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
-.lang-option:focus-visible, .social-icon:focus-visible, .tab:focus-visible, .content-filter-btn:focus-visible,
+.lang-option:focus-visible, .social-icon:focus-visible, .tab:focus-visible, .content-filter-btn:not(:disabled):focus-visible,
 .rich-link:focus-visible, .tech-tag:focus-visible {
   transform: translateY(-2px) scale(1.025);
   filter: brightness(1.16);
 }
 
 .icon-btn:hover, .subscribe-btn:hover, #lang-button:hover,
-.lang-option:hover, .tab:hover, .content-filter-btn:hover, .tech-tag:hover,
+.lang-option:hover, .tab:hover, .content-filter-btn:not(:disabled):hover, .tech-tag:hover,
 .icon-btn:focus-visible, .subscribe-btn:focus-visible, #lang-button:focus-visible,
 .lang-option:focus-visible, .tab:focus-visible, .tech-tag:focus-visible {
   border-color: rgba(255,255,255,0.38);
@@ -350,7 +350,15 @@ body.gallery-viewer-open .linktree-card {
   font-weight: 700;
   cursor: pointer;
 }
-.content-filter-btn:hover,
+.content-filter-btn[hidden],
+.ny-timer[hidden] {
+  display: none !important;
+}
+.content-filter-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.content-filter-btn:not(:disabled):hover,
 .content-filter-btn.active {
   color: #fff;
   background: rgba(255,255,255,.11);
@@ -358,7 +366,113 @@ body.gallery-viewer-open .linktree-card {
 .content-filter-btn.active {
   border-color: rgba(255,255,255,.18);
 }
-.content-filter-btn:active { transform: translateY(0) scale(.99); }
+.content-filter-btn:not(:disabled):active { transform: translateY(0) scale(.99); }
+
+/* ============================================================
+   ПРАЗДНИЧНАЯ КНОПКА "НОВЫЙ ГОД" (В СТИЛЕ ОСНОВНОГО ИНТЕРФЕЙСА)
+   ============================================================ */
+
+.content-filter-btn-ny {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgba(186, 230, 253, 0.08), transparent 70%),
+    rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Тонкий ледяной блик без яркого синего фона */
+.content-filter-btn-ny::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(224, 242, 254, 0.06) 46%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(224, 242, 254, 0.06) 54%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  animation: nyFrostShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nyFrostShimmer {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Состояние ожидания с таймером */
+.content-filter-btn-ny:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.content-filter-btn-ny:disabled::before {
+  animation-duration: 9s;
+  opacity: 0.45;
+}
+
+/* Наведение на активную кнопку — в едином тоне с SFW / NSFW / Мемы */
+.content-filter-btn-ny:not(:disabled):hover,
+.content-filter-btn-ny:not(:disabled):focus-visible {
+  color: #ffffff;
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgba(186, 230, 253, 0.13), transparent 70%),
+    rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Выбранная вкладка */
+.content-filter-btn-ny.active {
+  color: #ffffff;
+  background:
+    radial-gradient(100% 130% at 50% 0%, rgba(186, 230, 253, 0.15), transparent 75%),
+    rgba(255, 255, 255, 0.11);
+  border-color: rgba(186, 230, 253, 0.35);
+  box-shadow:
+    0 0 18px rgba(186, 230, 253, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Сдержанный стеклянный бейдж таймера */
+.ny-timer {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: #bae6fd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-filter-btn-ny::before {
+    animation: none;
+    display: none;
+  }
+}
+
 .tab-content {
   display: none;
   padding: 0 24px 24px;

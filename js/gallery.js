@@ -8,6 +8,7 @@
   const consentAcceptBtn = nsfwConsent?.querySelector('[data-consent-choice="accept"]');
   const consentDeclineBtn = nsfwConsent?.querySelector('[data-consent-choice="decline"]');
   if (!overlay || !viewer || !closeBtn || !nsfwConsent || !consentAcceptBtn || !consentDeclineBtn) return;
+
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   let previousPageState = null;
   let currentGalleryItem = null;
@@ -21,6 +22,7 @@
     folder: 'assets'
   };
   const galleryGrid = document.getElementById('github-gallery-grid');
+
   let selectedContentCategory = 'sfw';
   const galleryImageExtensions = /\.(avif|gif|jpe?g|png|webp|bmp)$/i;
   const galleryStatus = document.createElement('div');
@@ -30,6 +32,27 @@
   contentEmptyStatus.className = 'gallery-source-status';
   contentEmptyStatus.dataset.i18n = 'content_empty';
   contentEmptyStatus.textContent = 'В этой категории пока нет изображений.';
+
+  const getBaseCategory = filename => {
+    if (/nsfw/i.test(filename)) return 'nsfw';
+    if (/meme|brown-dog-closeup-photo/i.test(filename)) return 'memes';
+    return 'sfw';
+  };
+
+  const getContentCategory = filename => {
+    const nyOverride = window.NewYearSystem?.resolveCategoryOverride(filename);
+    return nyOverride || getBaseCategory(filename);
+  };
+
+  const recategorizeGalleryItems = () => {
+    if (!galleryGrid) return;
+    galleryGrid.querySelectorAll('.gallery-item').forEach(item => {
+      const filename = item.dataset.filename || '';
+      if (filename) {
+        item.dataset.contentCategory = getContentCategory(filename);
+      }
+    });
+  };
 
   const isGitHubGalleryConfigured = () =>
     GITHUB_GALLERY.owner !== 'YOUR_GITHUB_USERNAME' &&
@@ -41,12 +64,6 @@
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-
-  const getContentCategory = filename => {
-    if (/nsfw/i.test(filename)) return 'nsfw';
-    if (/meme|brown-dog-closeup-photo/i.test(filename)) return 'memes';
-    return 'sfw';
-  };
 
   const applyContentFilter = category => {
     if (!galleryGrid) return;
@@ -229,6 +246,7 @@
     button.className = `gallery-item${isSpoiler ? ' is-spoiler' : ''}`;
     button.type = 'button';
     button.setAttribute('aria-label', isSpoiler ? 'Показать изображение со спойлером' : `Открыть: ${alt}`);
+    button.dataset.filename = filename;
     button.dataset.galleryAlt = alt;
     button.dataset.contentCategory = getContentCategory(filename);
     if (isSpoiler) button.setAttribute('aria-expanded', 'false');
@@ -251,8 +269,17 @@
     return button;
   };
 
+  const renderGalleryEntries = entries => {
+    if (!galleryGrid) return;
+    galleryGrid.querySelectorAll('.gallery-item').forEach(card => card.remove());
+    entries.forEach(entry => galleryGrid.appendChild(createGalleryCard(entry.url, entry.name)));
+    galleryStatus.remove();
+    applyContentFilter(selectedContentCategory);
+  };
+
   const loadGitHubGallery = async () => {
     if (!galleryGrid || !isGitHubGalleryConfigured()) return;
+    galleryStatus.classList.remove('error');
     galleryStatus.textContent = 'Загружаю изображения из GitHub…';
     galleryGrid.prepend(galleryStatus);
     const encodedPath = GITHUB_GALLERY.folder.split('/').filter(Boolean).map(encodeURIComponent).join('/');
@@ -264,12 +291,10 @@
       if (!Array.isArray(entries)) throw new Error('Указанный путь должен вести к папке.');
       const images = entries
         .filter(entry => entry.type === 'file' && entry.name.toLowerCase() !== 'favicon.png' && galleryImageExtensions.test(entry.name) && entry.download_url)
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
+        .map(entry => ({ name: entry.name, url: entry.download_url }));
       if (!images.length) throw new Error('В выбранной папке нет поддерживаемых изображений.');
-      galleryGrid.querySelectorAll('.gallery-item').forEach(card => card.remove());
-      images.forEach(entry => galleryGrid.appendChild(createGalleryCard(entry.download_url, entry.name)));
-      galleryStatus.remove();
-      applyContentFilter(selectedContentCategory);
+      renderGalleryEntries(images);
     } catch (error) {
       console.warn('[GitHub Gallery]', error);
       galleryStatus.classList.add('error');
@@ -278,9 +303,35 @@
     }
   };
 
+  // Инициализация новогоднего модуля и связка с галереей
+  const nyController = window.NewYearSystem?.init({
+    onStateChange: ({ activePeriod }) => {
+      recategorizeGalleryItems();
+      if (!activePeriod && selectedContentCategory === 'new-year') {
+        selectedContentCategory = 'sfw';
+      }
+      applyContentFilter(selectedContentCategory);
+    }
+  });
+
+  // Подписка на события Debug-панели
+  if (window.SiteDebug) {
+    window.SiteDebug.onLocalFilesLoaded = entries => renderGalleryEntries(entries);
+    window.SiteDebug.onDateModeChanged = () => nyController?.sync(true);
+    window.SiteDebug.onReloadGitHub = () => loadGitHubGallery();
+    window.SiteDebug.onResetNsfwConsent = () => {
+      nsfwConsentAccepted = false;
+      if (selectedContentCategory === 'nsfw') {
+        applyContentFilter('sfw');
+      }
+    };
+  }
+
   document.querySelectorAll('.content-filter-btn').forEach(button => {
     button.addEventListener('click', () => {
+      if (button.disabled) return;
       const category = button.dataset.contentFilter;
+      if (category === 'new-year' && !window.NewYearSystem?.isActivePeriod()) return;
       if (category === 'nsfw' && selectedContentCategory !== 'nsfw' && !nsfwConsentAccepted) {
         nsfwConsent.showModal();
         lockConsentScroll();
@@ -289,6 +340,7 @@
       transitionContentFilter(category);
     });
   });
+
   let consentClosing = false;
   let consentChoice = 'decline';
   const dismissConsent = choice => {
@@ -321,7 +373,7 @@
       transitionContentFilter('nsfw');
     }
   });
-  applyContentFilter(selectedContentCategory);
+
   loadGitHubGallery();
 
   let zoom = 1, panX = 0, panY = 0, dragging = false, lastX = 0, lastY = 0;

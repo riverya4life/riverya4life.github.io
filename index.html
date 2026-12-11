@@ -34,13 +34,17 @@
   <link rel="preconnect" href="https://i.pinimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261209-1">
+  <link rel="stylesheet" href="style.css?v=20261212-4">
 
   <script src="js/theme.js?v=20261207-8" defer></script>
-  <script src="js/i18n.js?v=20261209-1" defer></script>
-  <script src="js/gallery.js?v=20261209-1" defer></script>
-  <script src="js/parallax.js?v=20261207-2" defer></script>
+  <script src="js/i18n.js?v=20261212-1" defer></script>
+  <script src="js/new-year.js?v=20261212-1" defer></script>
+  <script src="js/gallery.js?v=20261212-6" defer></script>
+  <script src="js/parallax.js?v=20261207-2" defer></script>\
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/tg.js?v=1" defer></script>
   <script src="js/main.js?v=20261209-1" defer></script>
+  
 </head>
 <body class="splash-locked">
 
@@ -176,6 +180,18 @@
       <!-- Контент: Галерея -->
       <div id="tab-gallery" class="tab-content">
         <div class="content-filter" role="group" aria-label="Категории контента" data-i18n-attrs="aria-label:gallery_filter_label">
+          <button
+            class="content-filter-btn content-filter-btn-ny"
+            id="ny-filter-btn"
+            type="button"
+            data-content-filter="new-year"
+            hidden
+          >
+            <span data-i18n="content_new_year">Новый год ❄️</span>
+            <span class="ny-timer" id="ny-timer" aria-label="Обратный отсчёт до Нового года">
+              <span id="days">00</span>:<span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+            </span>
+          </button>
           <button class="content-filter-btn active" type="button" data-content-filter="sfw" data-i18n="content_sfw">SFW</button>
           <button class="content-filter-btn" type="button" data-content-filter="nsfw" data-i18n="content_nsfw">NSFW</button>
           <button class="content-filter-btn" type="button" data-content-filter="memes" data-i18n="content_memes">Мемы</button>

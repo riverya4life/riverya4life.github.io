@@ -42,7 +42,7 @@
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove.mp3', title: 'Newlove' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Pretty%20Cvnt.mp3', title: 'Pretty Cvnt' },
     { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Shut%20Your%20Bitch%20Ass%20Up_%20PROLAPSE%20OF%20THE%20MIND.mp3', title: 'Shut Your Bitch Ass Up — PROLAPSE OF THE MIND' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/sick_twisted_demented.mp3', title: 'sick, twisted, demented' },
+    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/sick%2C%20twisted%2C%20demented.mp3', title: 'sick, twisted, demented' },
   ];
 
   let currentTrack = 0;
