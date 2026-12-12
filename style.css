@@ -1230,3 +1230,275 @@ body.splash-locked { overflow: hidden; }
   .tab { font-size: .72rem; padding: 8px 4px; }
   .link-desc { font-size: .68rem; }
 }
+
+/* ============================================================
+   НОВОГОДНИЙ СНЕГОПАД (ГИБРИДНЫЙ: CANVAS + НАТИВНЫЙ СЛОЙ НА КНОПКАХ)
+   ============================================================ */
+
+#ny-snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: calc(100lvh - 1px);
+  pointer-events: none;
+  background: transparent !important;
+  z-index: 50;
+}
+
+.ny-el-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.ny-settled-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.55);
+  opacity: 0.9;
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+  pointer-events: none;
+}
+
+.ny-settled-dot.is-ice {
+  background: #d7f0ff;
+}
+
+.ny-settled-dot.melting {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+body.gallery-viewer-open #ny-snow-canvas,
+body.gallery-viewer-open .ny-el-snow-layer {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ny-snow-canvas,
+  .ny-el-snow-layer {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   УБИРАЕМ ВЫДЕЛЕНИЕ ФОКУСА У МОДАЛКИ И КНОПОК
+   ============================================================ */
+#nsfw-consent:focus,
+#nsfw-consent:focus-visible,
+#nsfw-consent button:focus,
+#nsfw-consent button:focus-visible,
+button:focus,
+button:focus-visible {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   ПОЛНЫЙ АРСЕНАЛ ГЛИТЧ-ЭФФЕКТОВ (SEWERSLVT / CYNTHONI)
+   ============================================================ */
+.logo-text.cynthoni-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  text-transform: uppercase !important;
+  font-size: clamp(1.15rem, 4vw, 1.6rem);
+  line-height: 1;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  padding-left: 0.42em;
+  filter: url(#jvne-combo-glitch);
+  will-change: transform, opacity, filter;
+}
+
+/* База для двух независимых дублирующих слоёв */
+.logo-text.cynthoni-logo::before,
+.logo-text.cynthoni-logo::after {
+  content: attr(aria-label);
+  position: absolute;
+  inset: 0;
+  padding-left: 0.42em;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: 'FF Magda Clean Mono', 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 3.5px #000000;
+  paint-order: stroke fill;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Основной текст с плотной чёрной обводкой */
+.logo-text.cynthoni-logo .logo-tech,
+.logo-text.cynthoni-logo .logo-serif {
+  display: inline-block;
+  font-family: 'FF Magda Clean Mono', 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: 0.42em;
+  margin-left: 0;
+  color: #ffffff;
+  -webkit-text-stroke: 3.5px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    -1.5px -1.5px 0 #000000,
+     1.5px -1.5px 0 #000000,
+    -1.5px  1.5px 0 #000000,
+     1.5px  1.5px 0 #000000,
+     0      2px   4px rgba(0, 0, 0, 0.85);
+}
+
+/* --- 1. Внутрибуквенное раздвоение контура (.fx-double) --- */
+.logo-text.cynthoni-logo.fx-double::before {
+  animation: gx-letter-double 0.13s steps(1, end) infinite;
+}
+
+/* --- 2. Верхнее призрачное эхо строки (.fx-echo) --- */
+.logo-text.cynthoni-logo.fx-echo::after {
+  animation: gx-top-echo 0.75s ease-in-out infinite alternate;
+}
+
+/* --- 3. Горизонтальный срез пополам со сдвигом половин (.fx-slice) --- */
+.logo-text.cynthoni-logo.fx-slice::before {
+  animation: gx-slice-top 0.11s steps(1, end) infinite;
+}
+.logo-text.cynthoni-logo.fx-slice::after {
+  animation: gx-slice-bottom 0.11s steps(1, end) infinite;
+}
+
+/* --- 4. Хроматическое RGB-расслоение (.fx-chroma) --- */
+.logo-text.cynthoni-logo.fx-chroma .logo-tech,
+.logo-text.cynthoni-logo.fx-chroma .logo-serif {
+  text-shadow:
+    -3px 0 0 rgba(0, 245, 255, 0.9),
+     3px 0 0 rgba(255, 45, 175, 0.9),
+    -1.5px -1.5px 0 #000000,
+     1.5px  1.5px 0 #000000;
+}
+
+/* --- 5. Негативная инверсия (.fx-invert) --- */
+.logo-text.cynthoni-logo.fx-invert {
+  filter: url(#jvne-combo-glitch) invert(1) contrast(1.45);
+}
+
+/* --- 6. Резкое растяжение / сжатие осей и трекинга (.fx-stretch) --- */
+.logo-text.cynthoni-logo.fx-stretch {
+  animation: gx-stretch-box 0.12s steps(1, end) infinite;
+}
+.logo-text.cynthoni-logo.fx-stretch .logo-tech,
+.logo-text.cynthoni-logo.fx-stretch .logo-serif {
+  animation: gx-stretch-tracking 0.12s steps(1, end) infinite;
+}
+
+/* --- 7. Стробоскоп и микро-дрожь (.fx-strobe) --- */
+.logo-text.cynthoni-logo.fx-strobe {
+  animation: gx-strobe-flicker 0.08s steps(1, end) infinite;
+}
+
+/* --- 8. Волновая пульсация трекинга (.fx-wave) --- */
+.logo-text.cynthoni-logo.fx-wave .logo-tech,
+.logo-text.cynthoni-logo.fx-wave .logo-serif {
+  animation: gx-wave-tracking 0.18s steps(1, end) infinite;
+}
+
+/* KEYFRAMES */
+@keyframes gx-letter-double {
+  0%   { opacity: 0.78; transform: translate3d(4px, 0, 0);    letter-spacing: 0.42em; }
+  33%  { opacity: 0.85; transform: translate3d(-4px, 1px, 0); letter-spacing: 0.43em; }
+  66%  { opacity: 0.65; transform: translate3d(5px, -1px, 0); letter-spacing: 0.41em; }
+  100% { opacity: 0.80; transform: translate3d(-3px, 0, 0);   letter-spacing: 0.42em; }
+}
+
+@keyframes gx-top-echo {
+  0%   { opacity: 0.55; transform: translate3d(-4px, -7px, 0) scale(1.02); letter-spacing: 0.45em; }
+  50%  { opacity: 0.72; transform: translate3d(3px, -8px, 0) scale(1.03);  letter-spacing: 0.47em; }
+  100% { opacity: 0.45; transform: translate3d(-2px, -6px, 0) scale(1.01); letter-spacing: 0.43em; }
+}
+
+@keyframes gx-slice-top {
+  0%   { opacity: 0.95; clip-path: inset(0 0 52% 0);  transform: translate3d(10px, -2px, 0); }
+  50%  { opacity: 0.95; clip-path: inset(10% 0 46% 0); transform: translate3d(-12px, 1px, 0); }
+  100% { opacity: 0.90; clip-path: inset(0 0 58% 0);  transform: translate3d(7px, 0, 0); }
+}
+
+@keyframes gx-slice-bottom {
+  0%   { opacity: 0.95; clip-path: inset(48% 0 0 0);  transform: translate3d(-11px, 2px, 0); }
+  50%  { opacity: 0.95; clip-path: inset(54% 0 6% 0); transform: translate3d(11px, -1px, 0); }
+  100% { opacity: 0.90; clip-path: inset(42% 0 0 0);  transform: translate3d(-8px, 0, 0); }
+}
+
+@keyframes gx-stretch-box {
+  0%   { transform: scale(1.14, 0.82) skewX(-8deg) translate3d(-3px, 0, 0); }
+  50%  { transform: scale(0.90, 1.15) skewX(9deg)  translate3d(4px, -1px, 0); }
+  100% { transform: scale(1.08, 0.90) skewX(-4deg); }
+}
+
+@keyframes gx-stretch-tracking {
+  0%   { letter-spacing: 0.50em; }
+  50%  { letter-spacing: 0.34em; }
+  100% { letter-spacing: 0.46em; }
+}
+
+@keyframes gx-strobe-flicker {
+  0%   { opacity: 1;    transform: translate3d(-2px, 1px, 0); }
+  33%  { opacity: 0.25; transform: translate3d(3px, -1px, 0); }
+  66%  { opacity: 0.95; transform: translate3d(-1px, -2px, 0); }
+  100% { opacity: 0.50; transform: translate3d(2px, 1px, 0); }
+}
+
+@keyframes gx-wave-tracking {
+  0%   { letter-spacing: 0.42em; }
+  50%  { letter-spacing: 0.44em; }
+  100% { letter-spacing: 0.40em; }
+}
+
+/* Адаптив для небольших экранов */
+@media (max-width: 520px) {
+  .logo-text.cynthoni-logo {
+    font-size: 1rem;
+    padding-left: 0.3em;
+  }
+  .logo-text.cynthoni-logo .logo-tech,
+  .logo-text.cynthoni-logo .logo-serif,
+  .logo-text.cynthoni-logo::before,
+  .logo-text.cynthoni-logo::after {
+    letter-spacing: 0.3em;
+    -webkit-text-stroke: 2.8px #000000;
+  }
+}
+
+@media (max-width: 390px) {
+  .logo-text.cynthoni-logo {
+    font-size: 0.88rem;
+    padding-left: 0.24em;
+  }
+  .logo-text.cynthoni-logo .logo-tech,
+  .logo-text.cynthoni-logo .logo-serif,
+  .logo-text.cynthoni-logo::before,
+  .logo-text.cynthoni-logo::after {
+    letter-spacing: 0.24em;
+    -webkit-text-stroke: 2.4px #000000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-text.cynthoni-logo {
+    filter: none !important;
+  }
+  .logo-text.cynthoni-logo::before,
+  .logo-text.cynthoni-logo::after,
+  .logo-text.cynthoni-logo .logo-tech,
+  .logo-text.cynthoni-logo .logo-serif {
+    animation: none !important;
+  }
+}

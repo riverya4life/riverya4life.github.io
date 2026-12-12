@@ -280,7 +280,12 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      if (key in pack) el.textContent = pack[key];
+      if (!(key in pack)) return;
+      if (el.classList.contains("cynthoni-logo")) {
+        el.innerHTML = `<span class="logo-tech">RIVERYA4</span><span class="logo-serif">fvckcvnt</span>`;
+        return;
+      }
+      el.textContent = pack[key];
     });
 
     document.title = pack.meta_title;

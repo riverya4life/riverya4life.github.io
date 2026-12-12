@@ -34,11 +34,13 @@
   <link rel="preconnect" href="https://i.pinimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261212-4">
 
   <script src="js/theme.js?v=20261207-8" defer></script>
   <script src="js/i18n.js?v=20261212-1" defer></script>
-  <script src="js/debug.js?v=20261212-4" defer></script>
   <script src="js/new-year.js?v=20261212-1" defer></script>
   <script src="js/gallery.js?v=20261212-6" defer></script>
   <script src="js/parallax.js?v=20261207-2" defer></script>
@@ -46,6 +48,7 @@
   <script src="js/tg.js?v=1" defer></script>
   <script src="js/main.js?v=20261209-1" defer></script>
   <script src="js/snow.js?v=20261212-1" defer></script>
+  <script src="js/effect.js?v=20261212-1" defer></script>
   
 </head>
 <body class="splash-locked">
@@ -95,9 +98,9 @@
     <div class="content-wrapper" id="content-wrapper">
 
       <div class="profile-section">
-        <div class="logo-wrap">
-          <div class="logo-text">riverya4fvckcvnt</div>
-        </div>
+        <h1 class="logo-text cynthoni-logo" aria-label="RIVERYA4FVCKCVNT">
+          <span class="logo-tech">R1VERYa4Fvckcvnt</span>
+        </h1>
         <p class="bio" data-i18n="bio">Автор цифрового контента</p>
       </div>
 
@@ -293,6 +296,20 @@
     <div class="gallery-hint desktop-hint" data-i18n="gallery_hint">Клик по изображению — увеличить · Колесо мыши — масштаб · Esc — закрыть</div>
     <div class="gallery-hint mobile-hint" data-i18n="gallery_hint_mobile">Свайп — перемещение · Двойной тап — масштаб · Тап вне фото — закрыть</div>
   </div>
+
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="jvne-combo-glitch" x="-30%" y="-45%" width="160%" height="190%">
+        <!-- 1. Мелкое пиксельно-шершавое рассыпание краёв букв -->
+        <feTurbulence id="jvne-turb-fine" type="fractalNoise" baseFrequency="0.28 0.52" numOctaves="2" seed="1" result="noiseFine" />
+        <feDisplacementMap id="jvne-disp-fine" in="SourceGraphic" in2="noiseFine" scale="0" xChannelSelector="R" yChannelSelector="G" result="step1" />
+
+        <!-- 2. Крупный волновой перегиб / горизонтальный срыв полосами -->
+        <feTurbulence id="jvne-turb-wave" type="fractalNoise" baseFrequency="0.025 0.13" numOctaves="1" seed="5" result="noiseWave" />
+        <feDisplacementMap id="jvne-disp-wave" in="step1" in2="noiseWave" scale="0" xChannelSelector="R" yChannelSelector="B" />
+      </filter>
+    </defs>
+  </svg>
 
 </body>
 </html>
