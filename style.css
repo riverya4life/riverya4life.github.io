@@ -1,5 +1,10 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 :root {
   --bg-page: #100d12;
   --bg-card: #000000;
@@ -301,6 +306,7 @@ body.gallery-viewer-open .linktree-card {
 .bio {
   font-family: 'VT323', monospace; font-size: 1.25rem; color: rgba(255, 255, 255, 0.65);
   letter-spacing: 0.02em; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  margin-top: 4px;
 }
 
 .socials-row {
@@ -389,7 +395,6 @@ body.gallery-viewer-open .linktree-card {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Тонкий ледяной блик без яркого синего фона */
 .content-filter-btn-ny::before {
   content: '';
   position: absolute;
@@ -412,7 +417,6 @@ body.gallery-viewer-open .linktree-card {
   100% { transform: translateX(120%); }
 }
 
-/* Состояние ожидания с таймером */
 .content-filter-btn-ny:disabled {
   opacity: 0.72;
   cursor: not-allowed;
@@ -425,7 +429,6 @@ body.gallery-viewer-open .linktree-card {
   opacity: 0.45;
 }
 
-/* Наведение на активную кнопку — в едином тоне с SFW / NSFW / Мемы */
 .content-filter-btn-ny:not(:disabled):hover,
 .content-filter-btn-ny:not(:disabled):focus-visible {
   color: #ffffff;
@@ -438,7 +441,6 @@ body.gallery-viewer-open .linktree-card {
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Выбранная вкладка */
 .content-filter-btn-ny.active {
   color: #ffffff;
   background:
@@ -450,7 +452,6 @@ body.gallery-viewer-open .linktree-card {
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* Сдержанный стеклянный бейдж таймера */
 .ny-timer {
   display: inline-flex;
   align-items: center;
@@ -621,7 +622,7 @@ body.gallery-viewer-open .linktree-card {
   transition: opacity 280ms cubic-bezier(.22,.61,.36,1), transform 420ms cubic-bezier(.22,.61,.36,1), filter 360ms ease;
 }
 .gallery-item:hover img { opacity: 1; transform: scale(1.025); }
-/* Спойлер в стиле Telegram: размытая картинка + мерцающие частицы (canvas, см. gallery.js) */
+
 .gallery-item.is-spoiler:not(.is-revealed) { cursor: pointer; }
 .gallery-item.is-spoiler:not(.is-revealed) img,
 .gallery-item.is-spoiler:not(.is-revealed):hover img {
@@ -709,6 +710,7 @@ body.gallery-viewer-open .linktree-card {
   pointer-events: none;
 }
 .gallery-item:hover::after { opacity: 1; transform: translateY(0); }
+
 .nsfw-consent {
   position: fixed;
   inset: 0;
@@ -802,6 +804,7 @@ body.gallery-viewer-open .linktree-card {
   outline: 2px solid rgba(255,255,255,.8);
   outline-offset: 3px;
 }
+
 .gallery-lightbox {
   position: fixed;
   inset: 0;
@@ -1054,17 +1057,15 @@ body.splash-locked { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 4px;
   width: auto;
   flex: 0 0 auto;
-  gap: 4px;
 }
 .music-btn {
   width: 30px;
   height: 30px;
   display: grid;
   place-items: center;
-  border: 0;
   border-radius: 50%;
   background: transparent;
   color: rgba(255,255,255,.72);
@@ -1088,6 +1089,10 @@ body.splash-locked { overflow: hidden; }
   border-color: var(--icon-bg);
   filter: brightness(1.12);
 }
+
+/* ============================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+   ============================================================ */
 
 @media (max-width: 600px) {
   body {
@@ -1137,11 +1142,12 @@ body.splash-locked { overflow: hidden; }
     text-align: center;
   }
   .bio {
-    max-width: 34ch;
+    max-width: none;
     margin-inline: auto;
-    font-size: clamp(1rem, 4.5vw, 1.2rem);
-    line-height: 1.25;
-    text-wrap: balance;
+    font-size: clamp(0.84rem, 3.4vw, 0.98rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
   .socials-row {
     gap: clamp(12px, 4vw, 18px);
@@ -1151,19 +1157,20 @@ body.splash-locked { overflow: hidden; }
   .social-icon { font-size: 1.15rem; }
   .tabs-container { padding: 0 12px; margin-bottom: 18px; }
   .tabs {
-    display: grid;
+    display: flex;
     width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: space-between;
     flex-wrap: nowrap;
-    padding: 4px;
+    padding: 3px;
     gap: 2px;
   }
   .tab {
+    flex: 1 1 auto;
     min-width: 0;
-    padding: 9px 4px;
-    font-size: clamp(.66rem, 2.8vw, .78rem);
-    line-height: 1.15;
-    white-space: normal;
+    padding: 8px 6px;
+    font-size: clamp(0.65rem, 2.7vw, 0.78rem);
+    line-height: 1.1;
+    white-space: nowrap;
     text-align: center;
   }
   .tab-content { padding: 0 14px 20px; gap: 12px; }
@@ -1189,6 +1196,16 @@ body.splash-locked { overflow: hidden; }
     line-height: 1.45;
     font-size: .68rem;
   }
+  .about-media-row {
+    grid-template-columns: minmax(0, 320px);
+  }
+  .discord-widget,
+  .music-player {
+    width: 100%;
+  }
+  .music-player {
+    display: none;
+  }
 }
 
 @media (max-width: 380px) {
@@ -1204,7 +1221,7 @@ body.splash-locked { overflow: hidden; }
   .profile-section { padding-inline: 10px; }
   .logo-text { font-size: clamp(.78rem, 4.3vw, .95rem); letter-spacing: .06em; }
   .tabs-container { padding-inline: 8px; }
-  .tab { padding-inline: 2px; font-size: .64rem; }
+  .tab { padding-inline: 4px; font-size: .64rem; }
   .tab-content { padding-inline: 10px; }
   .link-icon-wrapper { width: 58px; }
   .link-icon-box { width: 38px; height: 38px; }
@@ -1212,21 +1229,8 @@ body.splash-locked { overflow: hidden; }
   .link-arrow { padding-inline: 7px; }
 }
 
-@media (max-width: 600px) {
-  .about-media-row {
-    grid-template-columns: minmax(0, 320px);
-  }
-  .discord-widget,
-  .music-player {
-    width: 100%;
-  }
-  .music-player {
-    display: none;
-  }
-}
-
 @media (max-width: 340px) {
-  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { font-size: .72rem; padding: 8px 4px; }
   .link-desc { font-size: .68rem; }
 }
@@ -1299,98 +1303,12 @@ button:focus-visible {
 }
 
 /* ============================================================
-   МНОГОСЛОЙНЫЙ СЛАЙС-ГЛИТЧ ДЛЯ ЗАГОЛОВКА (.logo-text.riverya4life-logo)
-   ============================================================ */
-.logo-text.riverya4life-logo {
-  display: inline-grid;
-  place-items: center;
-  text-transform: none !important;
-  font-size: clamp(1.15rem, 3.8vw, 1.7rem);
-  line-height: 1;
-  letter-spacing: 0.45em;
-  margin-right: -0.45em; /* компенсация последнего letter-spacing для точного центрирования */
-  white-space: nowrap;
-  user-select: none;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Все слои (ghostA, ghostB, base, slice) лежат строго друг на друге */
-.logo-text.riverya4life-logo > .glitch-layer {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  will-change: transform, clip-path, opacity;
-  pointer-events: none;
-}
-
-.logo-text.riverya4life-logo > .glitch-layer.base {
-  pointer-events: auto;
-}
-
-.logo-text.riverya4life-logo > .glitch-layer.slice {
-  opacity: 0;
-}
-
-/* Левая часть: R1VERYa4 */
-.logo-text.riverya4life-logo .logo-tech {
-  display: inline-block;
-  font-family: 'FF Magda Clean Mono', 'Saira Condensed', 'Arial Narrow', sans-serif;
-  font-weight: 900;
-  color: #ffffff;
-  -webkit-text-stroke: 0.24em #000000;
-  paint-order: stroke fill;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-/* Правая часть: Fvckcvnt */
-.logo-text.riverya4life-logo .logo-serif {
-  display: inline-block;
-  font-family: 'EB Garamond', 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1.06em;
-  margin-left: 0.04em;
-  color: #ffffff;
-  -webkit-text-stroke: 0.24em #000000;
-  paint-order: stroke fill;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-/* Адаптив для небольших экранов */
-@media (max-width: 520px) {
-  .logo-text.riverya4life-logo {
-    font-size: 0.98rem;
-    letter-spacing: 0.28em;
-    margin-right: -0.28em;
-  }
-}
-
-@media (max-width: 390px) {
-  .logo-text.riverya4life-logo {
-    font-size: 0.86rem;
-    letter-spacing: 0.22em;
-    margin-right: -0.22em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-text.riverya4life-logo > .glitch-layer:not(.base) {
-    display: none !important;
-  }
-  .logo-text.riverya4life-logo > .glitch-layer.base {
-    transform: none !important;
-  }
-}
-
-/* ============================================================
    ГЛИТЧ-ДВИЖОК (СЛОИ A / B / C + ПОСИМВОЛЬНЫЙ СДВИГ И СРЕЗЫ)
    ============================================================ */
 .glitch {
   --fg: #ffffff;
-  --outline: #000000;
-  --size: clamp(13px, 2.2vw, 24px);
-  --tracking: 0.36em;
+  --size: clamp(1.35rem, 4.8vw, 1.85rem);
+  --tracking: 0.28em;
 
   position: relative !important;
   display: inline-block !important;
@@ -1404,29 +1322,28 @@ button:focus-visible {
 .glitch .layer {
   margin: 0 !important;
   padding: 0 !important;
-  font: 900 var(--size)/1 "Arial Black", "Syncopate", Impact, sans-serif !important;
+  font: 700 var(--size)/1 "Chakra Petch", "Share Tech Mono", monospace !important;
   letter-spacing: var(--tracking) !important;
   margin-right: calc(var(--tracking) * -1) !important;
   color: var(--fg);
   white-space: pre !important;
   text-transform: none !important;
-  -webkit-text-stroke: 0.22em var(--outline);
-  paint-order: stroke fill;
+  -webkit-font-smoothing: antialiased;
   text-shadow:
-    -1px -1px 0 var(--outline), 1px -1px 0 var(--outline),
-    -1px  1px 0 var(--outline), 1px  1px 0 var(--outline),
-     0 2px 0 var(--outline), 0 0 8px rgba(0, 0, 0, 0.75);
+    -2px 0 1px rgba(255, 255, 255, 0.35),
+     2px 0 1px rgba(255, 255, 255, 0.35),
+    -6px 0 4px rgba(255, 255, 255, 0.22),
+     6px 0 4px rgba(255, 255, 255, 0.22),
+    -12px 0 8px rgba(255, 255, 255, 0.12),
+     12px 0 8px rgba(255, 255, 255, 0.12);
   will-change: transform, clip-path, opacity;
 }
 
-/* Основной слой держит размеры блока */
 .glitch .layer.a {
   position: relative !important;
   display: inline-block !important;
-  filter: blur(0.45px);
 }
 
-/* Слои среза (b) и дубля (c) лежат строго поверх основного */
 .glitch .layer.b,
 .glitch .layer.c {
   position: absolute !important;
@@ -1436,7 +1353,6 @@ button:focus-visible {
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  filter: blur(1.3px);
 }
 
 .glitch .layer i {
@@ -1444,112 +1360,41 @@ button:focus-visible {
   font-style: normal;
 }
 
+.glitch .layer .tech {
+  display: inline-block;
+  margin-right: -0.14em;
+  transform: scaleY(1.04);
+  transform-origin: left baseline;
+}
+
+.glitch .layer .tail {
+  display: inline-block;
+  margin-left: 0;
+}
+
+.glitch .layer em.serif {
+  display: inline-block;
+  font-family: 'Libre Baskerville', 'Times New Roman', 'Times', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.18em;
+  line-height: 0;
+  letter-spacing: 0.24em;
+}
+
+.glitch .layer.b { text-shadow: 2px 0 0 rgba(0, 216, 255, 0.85); }
+.glitch .layer.c { text-shadow: -2px 0 0 rgba(255, 168, 0, 0.85); }
+
 @media (max-width: 520px) {
   .glitch {
-    --size: 13px;
-    --tracking: 0.24em;
+    --size: clamp(1.18rem, 5vw, 1.38rem);
+    --tracking: 0.16em;
   }
 }
 
 @media (max-width: 390px) {
   .glitch {
-    --size: 11.5px;
-    --tracking: 0.18em;
-  }
-}
-
-/* ============================================================
-   ДОПОЛНИТЕЛЬНЫЙ RGB-СЛОЙ (::before / ::after ИЗ SCSS-ПРИМЕРА)
-   ============================================================ */
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100%;
-  height: 100%;
-  font: 900 var(--size)/1 "Arial Black", "Syncopate", Impact, sans-serif !important;
-  letter-spacing: var(--tracking) !important;
-  margin-right: calc(var(--tracking) * -1) !important;
-  color: var(--fg);
-  white-space: pre !important;
-  text-transform: none !important;
-  -webkit-text-stroke: 0.22em var(--outline);
-  paint-order: stroke fill;
-  background: transparent !important;
-  pointer-events: none;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  animation-direction: alternate-reverse;
-  will-change: clip-path, transform;
-}
-
-.glitch::after {
-  left: 4px !important;
-  text-shadow: -1.5px 0 #ffa800, 0 0 6px rgba(255, 168, 0, 0.45);
-  animation-name: glitch-rgb-slice-1;
-  animation-duration: 9s;
-}
-
-.glitch::before {
-  left: -4px !important;
-  text-shadow: 1.5px 0 #00d8ff, 0 0 6px rgba(0, 216, 255, 0.45);
-  animation-name: glitch-rgb-slice-2;
-  animation-duration: 13s;
-}
-
-@keyframes glitch-rgb-slice-1 {
-  0%   { clip-path: inset(42% 0 54% 0); }
-  5%   { clip-path: inset(12% 0 41% 0); }
-  10%  { clip-path: inset(48% 0 38% 0); }
-  15%  { clip-path: inset(42% 0 27% 0); }
-  20%  { clip-path: inset(63% 0 25% 0); }
-  25%  { clip-path: inset(34% 0 45% 0); }
-  30%  { clip-path: inset(86% 0 6% 0); }
-  35%  { clip-path: inset(20% 0 76% 0); }
-  40%  { clip-path: inset(26% 0 40% 0); }
-  45%  { clip-path: inset(25% 0 34% 0); }
-  50%  { clip-path: inset(57% 0 12% 0); }
-  55%  { clip-path: inset(5%  0 54% 0); }
-  60%  { clip-path: inset(82% 0 10% 0); }
-  65%  { clip-path: inset(54% 0 35% 0); }
-  70%  { clip-path: inset(28% 0 25% 0); }
-  75%  { clip-path: inset(45% 0 31% 0); }
-  80%  { clip-path: inset(23% 0 15% 0); }
-  85%  { clip-path: inset(54% 0 16% 0); }
-  90%  { clip-path: inset(45% 0 51% 0); }
-  95%  { clip-path: inset(37% 0 55% 0); }
-  100% { clip-path: inset(4%  0 9% 0); }
-}
-
-@keyframes glitch-rgb-slice-2 {
-  0%   { clip-path: inset(65% 0 15% 0); }
-  5%   { clip-path: inset(52% 0 26% 0); }
-  10%  { clip-path: inset(79% 0 15% 0); }
-  15%  { clip-path: inset(75% 0 18% 0); }
-  20%  { clip-path: inset(67% 0 22% 0); }
-  25%  { clip-path: inset(14% 0 21% 0); }
-  30%  { clip-path: inset(1%  0 34% 0); }
-  35%  { clip-path: inset(86% 0 8% 0); }
-  40%  { clip-path: inset(23% 0 12% 0); }
-  45%  { clip-path: inset(85% 0 8% 0); }
-  50%  { clip-path: inset(71% 0 22% 0); }
-  55%  { clip-path: inset(2%  0 52% 0); }
-  60%  { clip-path: inset(30% 0 65% 0); }
-  65%  { clip-path: inset(59% 0 35% 0); }
-  70%  { clip-path: inset(41% 0 38% 0); }
-  75%  { clip-path: inset(2%  0 18% 0); }
-  80%  { clip-path: inset(47% 0 27% 0); }
-  85%  { clip-path: inset(3%  0 73% 0); }
-  90%  { clip-path: inset(26% 0 45% 0); }
-  95%  { clip-path: inset(42% 0 13% 0); }
-  100% { clip-path: inset(38% 0 51% 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glitch::before,
-  .glitch::after {
-    display: none !important;
+    --size: clamp(1.05rem, 4.7vw, 1.18rem);
+    --tracking: 0.13em;
   }
 }

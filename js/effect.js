@@ -1,11 +1,13 @@
 (() => {
 // ───────── настройки ─────────
-  const PHRASES = ["R1VERYa4Fvckcvnt"];
+  const PHRASES = ["RIVerYa4fvckcvnt"];
   const GLYPHS  = "▓▒░#@$%&§¤ΞЖ฿Ƨ∆≈ΩЯ✕ʘ◬¥£€ØÆ";
-  const HOLD_MS = [4500, 6500]; // сколько текст стоит спокойно (было 2000–3200)
+  const HOLD_MS = [6400, 15000]; // сколько текст стоит спокойно (было 2000–3200)
   const OUT_MS  = 750;         // распад (было 750)
   const IN_MS   = 1600;         // сборка текста (было 850)
   const FPS     = 24;           // частота кадров эффекта (было 24)
+  const SERIF_TAIL = 0;         // сколько последних букв рисуем курсивной антиквой (как «oni» в CYNthoni)
+  const BURST_CHANCE = 0.012;   // шанс начала «заикания» на каждый кадр в спокойной фазе
 
   // ───────── утилиты ─────────
   const glitchBox = document.getElementById('glitch');
@@ -19,20 +21,29 @@
   const esc = c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c;
   const glyph = () => GLYPHS[ri(GLYPHS.length)];
 
-  // строка → HTML: часть букв подменяется символами, часть дёргается по Y и наклоняется
+  // строка → HTML: часть букв подменяется символами, часть дёргается по Y и наклоняется.
+  // Последние SERIF_TAIL букв — курсивная антиква; если буква «сломалась» в символ, она переключается на основной шрифт.
   function build(str, k) {
-    let out = '';
-    for (const ch of str) {
-      if (ch === ' ') { out += ' '; continue; }
+    const chars = [...str];
+    const tailStart = chars.length - SERIF_TAIL;
+    let head = '', tail = '';
+    chars.forEach((ch, n) => {
+      let out = '';
+      if (ch === ' ') { out = ' '; }
+      else {
       let c = ch;
       if (Math.random() < k * 0.3) c = glyph();
+      let piece = esc(c);
+      if (n >= tailStart && !GLYPHS.includes(c)) piece = `<em class="serif">${piece}</em>`;
       if (k > 0.05 && Math.random() < k * 0.4) {
-        out += `<i style="transform:translate(${r(-4, 4) * k}px,${r(-9, 9) * k}px) skewX(${r(-35, 35) * k}deg)">${esc(c)}</i>`;
+        out = `<i style="transform:translate(${r(-4, 4) * k}px,${r(-9, 9) * k}px) skewX(${r(-35, 35) * k}deg)">${piece}</i>`;
       } else {
-        out += esc(c);
+        out = piece;
       }
-    }
-    return out;
+      }
+      if (n >= tailStart) tail += out; else head += out;
+    });
+    return `<span class="tech">${head}</span><span class="tail">${tail}</span>`;
   }
 
   // случайная «полоса» среза текста — сдвинутые куски, как в датамошинге
@@ -49,6 +60,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, shown = PHRASES[0], target = PHRASES[0];
   let phase = 'hold', t0 = performance.now(), holdMs = r(...HOLD_MS), last = 0;
+  let burst = 0; // сколько кадров ещё «заикается» текст (брейккор-статтер)
 
   glitchBox.addEventListener('click', () => {
     if (phase === 'hold' && !reduce) {
@@ -65,7 +77,13 @@
     let k = 0, str = shown;
 
     if (phase === 'hold') {
-      k = Math.random() < 0.05 ? 0.4 : 0.05; // редкие микро-сбои
+      if (burst > 0) {
+        burst--;
+        k = r(0.45, 0.95);              // быстрые сильные подёргивания подряд
+      } else {
+        k = Math.random() < 0.05 ? 0.4 : 0.05; // редкие микро-сбои
+        if (!reduce && Math.random() < BURST_CHANCE) burst = 4 + ri(7);
+      }
       if (dt > holdMs) { phase = 'out'; t0 = now; }
     } else if (phase === 'out') {
       k = 0.35 + 0.65 * Math.min(dt / OUT_MS, 1);
@@ -115,7 +133,7 @@
   }
 
   // старт
-  la.textContent = shown;
+  la.innerHTML = build(shown, 0);
   glitchBox.setAttribute('aria-label', shown);
   if (reduce) return;
   requestAnimationFrame(frame);
