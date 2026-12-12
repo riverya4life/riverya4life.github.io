@@ -1,157 +1,122 @@
-(function initAsyncMixerJvneGlitch() {
-  const dispFine = document.getElementById('jvne-disp-fine');
-  const turbFine = document.getElementById('jvne-turb-fine');
-  const dispWave = document.getElementById('jvne-disp-wave');
-  const turbWave = document.getElementById('jvne-turb-wave');
-  const logo = document.querySelector('.logo-text.cynthoni-logo');
+(() => {
+// ───────── настройки ─────────
+  const PHRASES = ["R1VERYa4Fvckcvnt"];
+  const GLYPHS  = "▓▒░#@$%&§¤ΞЖ฿Ƨ∆≈ΩЯ✕ʘ◬¥£€ØÆ";
+  const HOLD_MS = [4500, 6500]; // сколько текст стоит спокойно (было 2000–3200)
+  const OUT_MS  = 750;         // распад (было 750)
+  const IN_MS   = 1600;         // сборка текста (было 850)
+  const FPS     = 24;           // частота кадров эффекта (было 24)
 
-  if (!dispFine || !dispWave || !logo) return;
+  // ───────── утилиты ─────────
+  const glitchBox = document.getElementById('glitch');
+  const la = document.getElementById('la');
+  const lb = document.getElementById('lb');
+  const lc = document.getElementById('lc');
+  if (!glitchBox || !la || !lb || !lc) return;
 
-  let activeFineStreams = 0;
-  let activeWaveStreams = 0;
+  const r  = (a, b) => a + Math.random() * (b - a);
+  const ri = n => Math.floor(Math.random() * n);
+  const esc = c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c;
+  const glyph = () => GLYPHS[ri(GLYPHS.length)];
 
-  function createIndependentTrack({
-    minIdle, maxIdle,
-    minDur, maxDur,
-    tickMs = 55,
-    onStart,
-    onTick,
-    onEnd
-  }) {
-    function loop() {
-      const idle = minIdle + Math.floor(Math.random() * (maxIdle - minIdle));
-      setTimeout(() => {
-        const dur = minDur + Math.floor(Math.random() * (maxDur - minDur));
-        const endTime = performance.now() + dur;
-
-        if (onStart) onStart();
-
-        const interval = setInterval(() => {
-          if (performance.now() >= endTime) {
-            clearInterval(interval);
-            if (onEnd) onEnd();
-            loop();
-            return;
-          }
-          if (onTick) onTick();
-        }, tickMs);
-      }, idle);
+  // строка → HTML: часть букв подменяется символами, часть дёргается по Y и наклоняется
+  function build(str, k) {
+    let out = '';
+    for (const ch of str) {
+      if (ch === ' ') { out += ' '; continue; }
+      let c = ch;
+      if (Math.random() < k * 0.3) c = glyph();
+      if (k > 0.05 && Math.random() < k * 0.4) {
+        out += `<i style="transform:translate(${r(-4, 4) * k}px,${r(-9, 9) * k}px) skewX(${r(-35, 35) * k}deg)">${esc(c)}</i>`;
+      } else {
+        out += esc(c);
+      }
     }
-    loop();
+    return out;
   }
 
-  // ТРЕК 1: Мелкое пиксельно-шершавое рассыпание контура (SVG Fine)
-  createIndependentTrack({
-    minIdle: 2400, maxIdle: 6500,
-    minDur: 180,   maxDur: 480,
-    tickMs: 55,
-    onStart() {
-      activeFineStreams++;
-      logo.classList.add('fx-shatter');
-    },
-    onTick() {
-      turbFine.setAttribute('seed', String(Math.floor(Math.random() * 500)));
-      turbFine.setAttribute('baseFrequency', `0.26 ${(0.42 + Math.random() * 0.25).toFixed(2)}`);
-      dispFine.setAttribute('scale', String(5 + Math.floor(Math.random() * 11)));
-    },
-    onEnd() {
-      activeFineStreams = Math.max(0, activeFineStreams - 1);
-      if (activeFineStreams === 0) {
-        dispFine.setAttribute('scale', '0');
-        logo.classList.remove('fx-shatter');
-      }
+  // случайная «полоса» среза текста — сдвинутые куски, как в датамошинге
+  function band() {
+    if (Math.random() < 0.5) {
+      const t = r(0, 60), b = r(0, 100 - t - 15);
+      return `inset(${t}% 0 ${b}% 0)`;
+    }
+    const l = r(0, 70), rt = r(0, 100 - l - 10);
+    return `inset(0 ${rt}% 0 ${l}%)`;
+  }
+
+  // ───────── машина состояний ─────────
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idx = 0, shown = PHRASES[0], target = PHRASES[0];
+  let phase = 'hold', t0 = performance.now(), holdMs = r(...HOLD_MS), last = 0;
+
+  glitchBox.addEventListener('click', () => {
+    if (phase === 'hold' && !reduce) {
+      phase = 'out';
+      t0 = performance.now();
     }
   });
 
-  // ТРЕК 2: Волновой перегиб и резкие горизонтальные полосы (SVG Wave)
-  createIndependentTrack({
-    minIdle: 3200, maxIdle: 8000,
-    minDur: 150,   maxDur: 420,
-    tickMs: 50,
-    onStart() {
-      activeWaveStreams++;
-      logo.classList.add('fx-wave');
-    },
-    onTick() {
-      turbWave.setAttribute('seed', String(Math.floor(Math.random() * 500)));
-      const isSliceMode = Math.random() > 0.45;
-      const freqY = isSliceMode
-        ? (0.45 + Math.random() * 0.45).toFixed(2)
-        : (0.06 + Math.random() * 0.10).toFixed(2);
-      turbWave.setAttribute('baseFrequency', `${isSliceMode ? '0.004' : '0.022'} ${freqY}`);
-      dispWave.setAttribute('scale', String(9 + Math.floor(Math.random() * 22)));
-    },
-    onEnd() {
-      activeWaveStreams = Math.max(0, activeWaveStreams - 1);
-      if (activeWaveStreams === 0) {
-        dispWave.setAttribute('scale', '0');
-        logo.classList.remove('fx-wave');
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - last < 1000 / FPS) return;
+    last = now;
+    const dt = now - t0;
+    let k = 0, str = shown;
+
+    if (phase === 'hold') {
+      k = Math.random() < 0.05 ? 0.4 : 0.05; // редкие микро-сбои
+      if (dt > holdMs) { phase = 'out'; t0 = now; }
+    } else if (phase === 'out') {
+      k = 0.35 + 0.65 * Math.min(dt / OUT_MS, 1);
+      if (dt > OUT_MS) {
+        phase = 'in';
+        t0 = now;
+        idx = (idx + 1) % PHRASES.length;
+        target = PHRASES[idx];
+      }
+    } else { // in: текст собирается слева направо
+      const p = Math.min(dt / IN_MS, 1);
+      const reveal = Math.floor(p * target.length);
+      str = [...target].map((c, i) => (c === ' ' || i < reveal) ? c : glyph()).join('');
+      k = 1 - p * 0.85;
+      if (dt > IN_MS) {
+        phase = 'hold';
+        shown = target;
+        t0 = now;
+        holdMs = r(...HOLD_MS);
+        str = shown;
+        k = 0.05;
       }
     }
-  });
 
-  // ТРЕК 3: Верхнее призрачное эхо строки (::after)
-  createIndependentTrack({
-    minIdle: 3800, maxIdle: 9500,
-    minDur: 350,   maxDur: 850,
-    tickMs: 110,
-    onStart() {
-      if (!logo.classList.contains('fx-slice')) {
-        logo.classList.add('fx-echo');
-      }
-    },
-    onEnd() {
-      logo.classList.remove('fx-echo');
-    }
-  });
+    // основной слой
+    la.innerHTML = build(str, k);
+    la.style.transform = `translateX(${r(-1, 1) * k * 10}px) skewX(${r(-1, 1) * k * 6}deg)`;
 
-  // ТРЕК 4: Внутрибуквенное раздвоение контура (::before)
-  createIndependentTrack({
-    minIdle: 2800, maxIdle: 7200,
-    minDur: 160,   maxDur: 460,
-    tickMs: 80,
-    onStart() {
-      if (!logo.classList.contains('fx-slice')) {
-        logo.classList.add('fx-double');
-      }
-    },
-    onEnd() {
-      logo.classList.remove('fx-double');
-    }
-  });
+    if (k > 0.2) {
+      // слой-«срез»: кусок текста уезжает в сторону
+      lb.style.opacity = 1;
+      lb.innerHTML = build(str, k * 0.6);
+      lb.style.clipPath = band();
+      lb.style.transform = `translate(${r(-1, 1) * (6 + k * 60)}px,${r(-1, 1) * k * 8}px)`;
 
-  // ТРЕК 5: Жёсткий разрез пополам + RGB-хроматика
-  createIndependentTrack({
-    minIdle: 5000, maxIdle: 11500,
-    minDur: 110,   maxDur: 280,
-    tickMs: 65,
-    onStart() {
-      logo.classList.remove('fx-echo', 'fx-double');
-      logo.classList.add('fx-slice');
-      if (Math.random() > 0.45) logo.classList.add('fx-chroma');
-    },
-    onEnd() {
-      logo.classList.remove('fx-slice', 'fx-chroma');
+      // слой-«дубль»: та же строка со смещением — даёт двоение букв
+      lc.style.opacity = 1;
+      lc.innerHTML = build(str, k * 0.25);
+      lc.style.clipPath = Math.random() < 0.6 ? band() : 'none';
+      lc.style.transform = `translateX(${(Math.random() < 0.5 ? -1 : 1) * r(12, 30) * k}px)`;
+    } else {
+      lb.style.opacity = 0;
+      lc.style.opacity = 0;
     }
-  });
 
-  // ТРЕК 6: Редкие короткие вспышки инверсии, сжатия и стробоскопа
-  createIndependentTrack({
-    minIdle: 4800, maxIdle: 12000,
-    minDur: 80,    maxDur: 200,
-    tickMs: 55,
-    onStart() {
-      const roll = Math.random();
-      if (roll < 0.35) {
-        logo.classList.add('fx-invert');
-      } else if (roll < 0.7) {
-        logo.classList.add('fx-stretch');
-      } else {
-        logo.classList.add('fx-strobe');
-      }
-    },
-    onEnd() {
-      logo.classList.remove('fx-invert', 'fx-stretch', 'fx-strobe');
-    }
-  });
+    glitchBox.setAttribute('aria-label', shown);
+  }
+
+  // старт
+  la.textContent = shown;
+  glitchBox.setAttribute('aria-label', shown);
+  if (reduce) return;
+  requestAnimationFrame(frame);
 })();

@@ -281,7 +281,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
       if (!(key in pack)) return;
-      if (el.classList.contains("cynthoni-logo")) {
+      if (el.classList.contains("riverya4life-logo")) {
         el.innerHTML = `<span class="logo-tech">RIVERYA4</span><span class="logo-serif">fvckcvnt</span>`;
         return;
       }

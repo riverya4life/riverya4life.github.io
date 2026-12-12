@@ -98,9 +98,11 @@
     <div class="content-wrapper" id="content-wrapper">
 
       <div class="profile-section">
-        <h1 class="logo-text cynthoni-logo" aria-label="RIVERYA4FVCKCVNT">
-          <span class="logo-tech">R1VERYa4Fvckcvnt</span>
-        </h1>
+        <div class="glitch" id="glitch" data-text="R1VERYa4Fvckcvnt" role="img" aria-label="R1VERYa4Fvckcvnt">
+          <h1 class="layer a" id="la" aria-hidden="true">R1VERYa4Fvckcvnt</h1>
+          <span class="layer b" id="lb" aria-hidden="true"></span>
+          <span class="layer c" id="lc" aria-hidden="true"></span>
+        </div>
         <p class="bio" data-i18n="bio">Автор цифрового контента</p>
       </div>
 
@@ -296,20 +298,6 @@
     <div class="gallery-hint desktop-hint" data-i18n="gallery_hint">Клик по изображению — увеличить · Колесо мыши — масштаб · Esc — закрыть</div>
     <div class="gallery-hint mobile-hint" data-i18n="gallery_hint_mobile">Свайп — перемещение · Двойной тап — масштаб · Тап вне фото — закрыть</div>
   </div>
-
-  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
-    <defs>
-      <filter id="jvne-combo-glitch" x="-30%" y="-45%" width="160%" height="190%">
-        <!-- 1. Мелкое пиксельно-шершавое рассыпание краёв букв -->
-        <feTurbulence id="jvne-turb-fine" type="fractalNoise" baseFrequency="0.28 0.52" numOctaves="2" seed="1" result="noiseFine" />
-        <feDisplacementMap id="jvne-disp-fine" in="SourceGraphic" in2="noiseFine" scale="0" xChannelSelector="R" yChannelSelector="G" result="step1" />
-
-        <!-- 2. Крупный волновой перегиб / горизонтальный срыв полосами -->
-        <feTurbulence id="jvne-turb-wave" type="fractalNoise" baseFrequency="0.025 0.13" numOctaves="1" seed="5" result="noiseWave" />
-        <feDisplacementMap id="jvne-disp-wave" in="step1" in2="noiseWave" scale="0" xChannelSelector="R" yChannelSelector="B" />
-      </filter>
-    </defs>
-  </svg>
 
 </body>
 </html>
