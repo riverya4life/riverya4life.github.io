@@ -3,6 +3,17 @@
   if (!tg) return;
 
   const tgPlatform = tg.platform || '';
+  const isTelegramMiniApp = Boolean(
+    tg.initData ||
+    (tgPlatform && tgPlatform !== 'unknown') ||
+    /[#&?]tgWebApp(?:Data|Platform|Version)=/i.test(window.location.href)
+  );
+
+  if (isTelegramMiniApp) {
+    window.__IS_TELEGRAM_MINI_APP__ = true;
+    document.documentElement.classList.add('is-telegram');
+  }
+
   const isMobileTg = tgPlatform === 'ios' || tgPlatform === 'android';
 
   function updateSafeAreas() {

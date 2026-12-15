@@ -20,7 +20,20 @@
 
   const t = (key) => (window.i18n ? window.i18n.t(key) : key);
   const splash = document.getElementById('splash');
-  const isMobile = window.matchMedia('(max-width: 600px)').matches;
+
+  const tg = window.Telegram?.WebApp;
+  const isTelegramWebApp = Boolean(
+    window.__IS_TELEGRAM_MINI_APP__ ||
+    tg?.initData ||
+    (tg?.platform && tg.platform !== 'unknown') ||
+    /[#&?]tgWebApp(?:Data|Platform|Version)=/i.test(window.location.href)
+  );
+
+  if (isTelegramWebApp) {
+    document.documentElement.classList.add('is-telegram');
+  }
+
+  const disableMusic = isTelegramWebApp || window.matchMedia('(max-width: 600px)').matches;
   const audio = document.getElementById('music-audio');
   const popoverWrap = document.getElementById('music-popover-wrap');
   const triggerBtn = document.getElementById('music-trigger-btn');
@@ -40,7 +53,7 @@
   const currentTimeEl = document.getElementById('music-current-time');
   const totalTimeEl = document.getElementById('music-total-time');
 
-  if (isMobile) {
+  if (disableMusic) {
     popoverWrap?.remove();
     audio?.remove();
   }
@@ -453,6 +466,7 @@
   }
 
   function playTrack() {
+    if (disableMusic || !audio) return;
     if (!audio.src) {
       pendingPlayOnReady = true;
       return;
@@ -464,6 +478,7 @@
   }
 
   function pauseTrack() {
+    if (!audio) return;
     pendingPlayOnReady = false;
     audio.pause();
     icon.className = 'fas fa-play';
@@ -483,7 +498,7 @@
     }
   }
 
-  if (!isMobile) {
+  if (!disableMusic) {
     audio.volume = DEFAULT_VOLUME;
 
     fetchPlaylistFromGitHub().then((tracks) => {
@@ -607,7 +622,7 @@
       entered = true;
       splash.classList.add('hidden');
       document.body.classList.remove('splash-locked');
-      if (!isMobile) {
+      if (!disableMusic) {
         manuallyPaused = false;
 
         if (!audio.src) {
@@ -634,7 +649,7 @@
     });
   }
 
-  if (!isMobile) {
+  if (!disableMusic) {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && !audio.paused) pauseTrack();
       else if (!document.hidden && !manuallyPaused) playTrack();
