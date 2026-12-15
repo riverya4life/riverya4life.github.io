@@ -42,7 +42,7 @@
   let height = 0;
   let dpr = 1;
   let flakes = [];
-  let brushedFlakes = []; // счищенные снежинки, улетающие вниз
+  let brushedFlakes = [];
   let floorSettled = [];
   let floorBuckets = new Uint8Array(0);
   let surfaces = [];
@@ -50,7 +50,6 @@
   let lastTime = 0;
   let isPaused = false;
 
-  // Отслеживание курсора / пальца
   const pointer = {
     x: -9999,
     y: -9999,
@@ -165,6 +164,11 @@
       const el = elements[i];
       if (el.offsetParent === null) continue;
 
+      if (el.classList.contains('music-player')) {
+        const wrap = el.closest('.music-popover-wrap');
+        if (wrap && !wrap.classList.contains('open')) continue;
+      }
+
       const rect = el.getBoundingClientRect();
       if (rect.width < 30 || rect.height < 12) continue;
       if (rect.bottom < 0 || rect.top > height) continue;
@@ -186,20 +190,24 @@
     surfaces = next;
   }
 
-  // Спавн счищенной снежинки, которая улетает от курсора и тает/падает вниз
-  function spawnBrushedSnow(x, y, vx, vy, radius, isIce) {
-    if (brushedFlakes.length > 140) brushedFlakes.shift();
-    const spreadX = (Math.random() - 0.5) * 70;
-    const spreadY = -15 - Math.random() * 35;
+  function spawnBrushedSnow(x, y, vx, vy, radius, isIce, options = {}) {
+    if (brushedFlakes.length > 220) brushedFlakes.shift();
+    const spreadX = options.spreadX ?? (Math.random() - 0.5) * 65;
+    const spreadY = options.spreadY ?? (-12 - Math.random() * 28);
     brushedFlakes.push({
       x,
       y,
-      vx: Math.max(-180, Math.min(180, vx * 0.35 + spreadX)),
-      vy: Math.max(-120, Math.min(160, vy * 0.25 + spreadY)),
-      radius: Math.max(1.1, radius * 0.75),
-      alpha: 0.9,
+      vx: Math.max(-220, Math.min(220, vx * 0.35 + spreadX)),
+      vy: Math.max(-160, Math.min(180, vy * 0.25 + spreadY)),
+      gravity: options.gravity ?? 140,
+      drag: options.drag ?? 0.25,
+      swayAmp: options.swayAmp ?? 0,
+      swayFreq: options.swayFreq ?? 3.5,
+      swayPhase: Math.random() * Math.PI * 2,
+      radius: Math.max(1.1, radius * 0.8),
+      alpha: 0.94,
       sprite: isIce ? sprites.dotIce : sprites.dotWhite,
-      life: 1.4 + Math.random() * 1.1
+      life: options.life ?? (1.5 + Math.random() * 1.1)
     });
   }
 
@@ -216,6 +224,61 @@
     if (state.count === 0) {
       activeElementStates.delete(state);
     }
+  }
+
+  // Волновое счищение снега при заезде карточки плеера влево
+  function animateSweepSnowFromElement(el, durationMs = 300) {
+    const state = elementSnowMap.get(el);
+    if (!state || state.items.length === 0) return;
+
+    const startTime = performance.now();
+    const elWidth = el.offsetWidth || 260;
+
+    function step(now) {
+      if (state.items.length === 0) return;
+
+      const elapsed = now - startTime;
+      // Прогресс волны очистки от левого края (0) до правого (elWidth) с небольшим опережением
+      const progress = Math.min(1, elapsed / (durationMs * 0.85));
+      const sweepBoundaryX = progress * (elWidth + 12);
+      const rect = el.getBoundingClientRect();
+
+      for (let i = state.items.length - 1; i >= 0; i--) {
+        const item = state.items[i];
+        if (item.relX <= sweepBoundaryX || progress >= 1) {
+          const screenX = rect.left + item.relX;
+          const screenY = rect.top + item.offsetY;
+
+          // Снежинка "подрезается" краем при движении влево:
+          // лёгкий подброс вверх, небольшой отскок вправо и мягкое планирование вниз
+          spawnBrushedSnow(
+            screenX,
+            screenY,
+            35 + Math.random() * 55,
+            -45 - Math.random() * 45,
+            item.radius,
+            item.isIce,
+            {
+              spreadX: (Math.random() - 0.3) * 30,
+              spreadY: -10 - Math.random() * 18,
+              gravity: 85,
+              drag: 0.14,
+              swayAmp: 14 + Math.random() * 14,
+              swayFreq: 3.2 + Math.random() * 2.2,
+              life: 2.2 + Math.random() * 1.3
+            }
+          );
+
+          removeElementDot(state, item);
+        }
+      }
+
+      if (state.items.length > 0 && elapsed < durationMs + 60) {
+        window.requestAnimationFrame(step);
+      }
+    }
+
+    window.requestAnimationFrame(step);
   }
 
   function settleOnElement(el, relX, radius, isIce) {
@@ -307,15 +370,12 @@
     });
   }
 
-  // Счищение осевшего снега курсором
   function brushSnowAt(px, py, vx, vy) {
     const rSq = BRUSH_RADIUS * BRUSH_RADIUS;
 
-    // 1. Счищаем снег с кнопок и вкладок
     activeElementStates.forEach((state) => {
       if (!state.el.offsetParent) return;
       const rect = state.el.getBoundingClientRect();
-      // Быстрая отсечка по вертикали элемента
       if (py < rect.top - BRUSH_RADIUS - 10 || py > rect.top + BRUSH_RADIUS + 10) return;
 
       for (let i = state.items.length - 1; i >= 0; i--) {
@@ -332,7 +392,6 @@
       }
     });
 
-    // 2. Счищаем снег с нижнего края экрана
     const viewBottom = window.innerHeight;
     if (py >= viewBottom - BRUSH_RADIUS - 12) {
       for (let i = floorSettled.length - 1; i >= 0; i--) {
@@ -401,7 +460,6 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    // 1. Осевшие на нижнем крае экрана
     const viewBottom = window.innerHeight;
     for (let i = floorSettled.length - 1; i >= 0; i--) {
       const s = floorSettled[i];
@@ -422,7 +480,6 @@
       ctx.drawImage(s.sprite, s.x - d * 0.5, drawY - d * 0.5, d, d);
     }
 
-    // 2. Счищенные курсором снежинки (улетают и тают)
     for (let i = brushedFlakes.length - 1; i >= 0; i--) {
       const b = brushedFlakes[i];
       b.life -= dt;
@@ -431,18 +488,18 @@
         continue;
       }
 
-      b.vy += 140 * dt; // гравитация
-      b.vx *= Math.pow(0.25, dt); // сопротивление воздуха
-      b.x += b.vx * dt;
+      b.vy += b.gravity * dt;
+      b.vx *= Math.pow(b.drag, dt);
+      b.swayPhase += b.swayFreq * dt;
+      b.x += (b.vx + Math.sin(b.swayPhase) * b.swayAmp) * dt;
       b.y += b.vy * dt;
 
-      const fade = Math.min(1, b.life / 0.6);
+      const fade = Math.min(1, b.life / 0.7);
       const d = b.radius * 2.4;
       ctx.globalAlpha = b.alpha * fade;
       ctx.drawImage(b.sprite, b.x - d * 0.5, b.y - d * 0.5, d, d);
     }
 
-    // 3. Падающие снежинки + лёгкий ветерок от курсора
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.prevY = f.y;
@@ -450,13 +507,11 @@
       f.x += f.windX * dt;
       f.phase += f.driftFreq * dt;
 
-      // Затухание импульса от курсора
       f.windX *= Math.pow(0.15, dt);
       f.windY *= Math.pow(0.15, dt);
 
       const drawX = f.x + Math.sin(f.phase) * f.driftAmp;
 
-      // Лёгкое расталкивание падающих снежинок курсором
       if (pointer.active) {
         const dx = drawX - pointer.x;
         const dy = f.y - pointer.y;
@@ -540,7 +595,6 @@
     }
   }
 
-  // Слушатели движения курсора и пальца (работают поверх всех элементов без блокировки кликов)
   let lastPointerTime = 0;
   function handlePointerMove(x, y) {
     const now = performance.now();
@@ -602,6 +656,28 @@
       window.requestAnimationFrame(updateSurfaces);
     });
   });
+
+  // Волновое счищение снега при закрытии музыкального плеера
+  const musicWrap = document.getElementById('music-popover-wrap');
+  const musicPlayerEl = document.getElementById('music-player');
+  if (musicWrap && musicPlayerEl && typeof MutationObserver !== 'undefined') {
+    let wasMusicOpen = musicWrap.classList.contains('open');
+    const musicObserver = new MutationObserver(() => {
+      const isOpen = musicWrap.classList.contains('open');
+      if (wasMusicOpen && !isOpen) {
+        updateSurfaces();
+        animateSweepSnowFromElement(musicPlayerEl, 280);
+      } else if (!wasMusicOpen && isOpen) {
+        window.setTimeout(updateSurfaces, 300);
+      }
+      wasMusicOpen = isOpen;
+    });
+    musicObserver.observe(musicWrap, { attributes: true, attributeFilter: ['class'] });
+
+    musicPlayerEl.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'transform') updateSurfaces();
+    });
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();

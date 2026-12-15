@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100d12">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
+  <meta name="description" content="Автор цифрового контента. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta name="author" content="riverya4life">
   <meta name="robots" content="index, follow">
   <meta name="application-name" content="riverya4life">
@@ -19,13 +19,13 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="riverya4life">
   <meta property="og:title" content="riverya4fvckcvnt">
-  <meta property="og:description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
+  <meta property="og:description" content="Автор цифрового контента. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta property="og:image" content="https://github.com/riverya4life.png">
   <meta property="og:image:alt" content="Аватар riverya4life">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="riverya4fvckcvnt">
-  <meta name="twitter:description" content="Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.">
+  <meta name="twitter:description" content="Автор цифрового контента. Проекты, ссылки, соцсети и галерея riverya4life.">
   <meta name="twitter:image" content="https://github.com/riverya4life.png">
 
   <title>riverya4fvckcvnt</title>
@@ -37,17 +37,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261212-9">
+  <link rel="stylesheet" href="style.css?v=20261215-5">
 
   <script src="js/theme.js?v=20261207-8" defer></script>
-  <script src="js/i18n.js?v=20261212-1" defer></script>
+  <script src="js/i18n.js?v=20261215-3" defer></script>
   <script src="js/new-year.js?v=20261212-1" defer></script>
   <script src="js/gallery.js?v=20261212-6" defer></script>
   <script src="js/parallax.js?v=20261207-2" defer></script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="js/tg.js?v=1" defer></script>
-  <script src="js/main.js?v=20261209-1" defer></script>
-  <script src="js/snow.js?v=20261212-1" defer></script>
+  <script src="js/main.js?v=20261215-5" defer></script>
+  <script src="js/snow.js?v=20261215-2" defer></script>
   <script src="js/effect.js?v=20261212-3" defer></script>
   
 </head>
@@ -86,11 +86,77 @@
         <div id="lang-menu" role="menu"></div>
       </div>
 
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; gap: 8px; align-items: center;">
         <a href="https://github.com/riverya4life" target="_blank" class="subscribe-btn" data-i18n="btn_subscribe">Подписаться</a>
-        <button class="icon-btn" aria-label="Share" data-i18n-attrs="aria-label:aria_share">
-          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-        </button>
+
+        <div class="music-popover-wrap" id="music-popover-wrap">
+          <button
+            class="icon-btn music-trigger-btn"
+            id="music-trigger-btn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Музыкальный плеер"
+            title="Музыкальный плеер"
+            data-i18n-attrs="aria-label:music_player_label,title:music_player_label"
+          >
+            <i class="fas fa-music"></i>
+          </button>
+
+          <aside id="music-player" class="music-player" aria-label="Музыкальный плеер" data-i18n-attrs="aria-label:music_player_label">
+            <div class="music-cover-wrap">
+              <img id="music-cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Обложка трека">
+            </div>
+
+            <div class="music-info">
+              <div class="music-title" id="music-title" data-i18n="music_loading">Загрузка...</div>
+              <div class="music-artist" id="music-artist">Cynthoni</div>
+            </div>
+
+            <div class="music-progress-section">
+              <div class="music-progress-bar" id="music-progress-bar" role="slider" tabindex="0" aria-label="Позиция трека" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-attrs="aria-label:music_seek">
+                <div class="music-progress-fill" id="music-progress-fill"></div>
+              </div>
+              <div class="music-time-row">
+                <span id="music-current-time">0:00</span>
+                <span id="music-total-time">0:00</span>
+              </div>
+            </div>
+
+            <div class="music-controls">
+              <button class="music-btn" id="music-repeat" type="button" title="Повтор трека" aria-label="Повтор трека" aria-pressed="false" data-i18n-attrs="aria-label:music_repeat,title:music_repeat">
+                <i class="fas fa-repeat"></i>
+              </button>
+              <button class="music-btn" id="music-prev" type="button" title="Предыдущий трек" aria-label="Предыдущий трек" data-i18n-attrs="aria-label:music_prev,title:music_prev">
+                <i class="fas fa-backward-step"></i>
+              </button>
+              <button class="music-btn music-btn-play" id="music-toggle" type="button" title="Воспроизвести" aria-label="Воспроизвести">
+                <i class="fas fa-play" id="music-icon"></i>
+              </button>
+              <button class="music-btn" id="music-next" type="button" title="Следующий трек" aria-label="Следующий трек" data-i18n-attrs="aria-label:music_next,title:music_next">
+                <i class="fas fa-forward-step"></i>
+              </button>
+              <button class="music-btn" id="music-list-btn" type="button" title="Список треков" aria-label="Список треков" aria-expanded="false" data-i18n-attrs="aria-label:music_playlist,title:music_playlist">
+                <i class="fas fa-list-ul"></i>
+              </button>
+            </div>
+
+            <div class="music-playlist-drawer" id="music-playlist-drawer">
+              <button
+                class="music-playlist-close"
+                id="music-playlist-close"
+                type="button"
+                aria-label="Свернуть список треков"
+                title="Свернуть список треков"
+                data-i18n-attrs="aria-label:music_playlist_close,title:music_playlist_close"
+              >
+                <span class="music-playlist-grabber" aria-hidden="true"></span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+              <ul class="music-playlist" id="music-playlist"></ul>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
 
@@ -129,7 +195,7 @@
         <a href="https://github.com/riverya4life" target="_blank" class="rich-link">
           <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-github"></i></div></div>
           <div class="link-info">
-            <div class="link-title" data-i18n="link_github_title">GitHub Профиль</div>
+            <div class="link-title" data-i18n="link_github_title">GitHub-профиль</div>
             <div class="link-desc" data-i18n="link_github_desc">Исходный код и репозитории</div>
           </div>
           <div class="link-arrow">›</div>
@@ -138,7 +204,7 @@
         <a href="https://discord.gg/Q69xQnzR6m" target="_blank" class="rich-link">
           <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-discord"></i></div></div>
           <div class="link-info">
-            <div class="link-title" data-i18n="link_discord_title">Discord Сообщество</div>
+            <div class="link-title" data-i18n="link_discord_title">Discord-сообщество</div>
             <div class="link-desc" data-i18n="link_discord_desc">Присоединяйтесь к серверу</div>
           </div>
           <div class="link-arrow">›</div>
@@ -147,7 +213,7 @@
         <a href="https://t.me/riverya4lifeoff" target="_blank" class="rich-link">
           <div class="link-icon-wrapper"><div class="link-icon-box"><i class="fab fa-telegram-plane"></i></div></div>
           <div class="link-info">
-            <div class="link-title" data-i18n="link_telegram_title">Telegram Канал</div>
+            <div class="link-title" data-i18n="link_telegram_title">Telegram-канал</div>
             <div class="link-desc" data-i18n="link_telegram_desc">Новости и обновления</div>
           </div>
           <div class="link-arrow">›</div>
@@ -233,24 +299,14 @@
           </section>
           <section class="about-group about-group-note">
             <h3 class="about-heading" data-i18n="about_heading_attitude">Отношение</h3>
-            <p data-i18n="about_p7">Не стоит осуждать людей за то, что они слушают, или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут.</p>
+            <p data-i18n="about_p7">Не стоит осуждать людей за то, что они слушают, кого они слушают или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут.</p>
           </section>
         </div>
 
         <div class="about-media-row">
           <a class="discord-widget" href="https://discord.gg/Q69xQnzR6m" target="_blank" rel="noopener noreferrer" aria-label="Открыть Discord-сервер" data-i18n-attrs="aria-label:discord_widget_label">
-            <img src="https://discord.c99.nl/widget/theme-4/668453200457760786.png" alt="Discord виджет riverya4life" data-i18n-attrs="alt:discord_widget_alt">
+            <img src="https://discord.c99.nl/widget/theme-4/668453200457760786.png" alt="Discord-виджет riverya4life" data-i18n-attrs="alt:discord_widget_alt">
           </a>
-
-          <aside id="music-player" class="music-player" aria-label="Музыкальный плеер" data-i18n-attrs="aria-label:music_player_label">
-            <div class="music-song-icon" aria-hidden="true"><i class="fas fa-music"></i></div>
-            <span class="music-title" id="music-title" data-i18n="music_loading">Загрузка...</span>
-            <div class="music-controls">
-              <button class="music-btn" id="music-prev" type="button" title="Предыдущий трек" aria-label="Предыдущий трек" data-i18n-attrs="aria-label:music_prev,title:music_prev"><i class="fas fa-backward-step"></i></button>
-              <button class="music-btn music-btn-play" id="music-toggle" type="button" title="Воспроизвести" aria-label="Воспроизвести"><i class="fas fa-play" id="music-icon"></i></button>
-              <button class="music-btn" id="music-next" type="button" title="Следующий трек" aria-label="Следующий трек" data-i18n-attrs="aria-label:music_next,title:music_next"><i class="fas fa-forward-step"></i></button>
-            </div>
-          </aside>
         </div>
 
         <div class="tech-stack">
@@ -282,10 +338,10 @@
 
   <dialog class="nsfw-consent" id="nsfw-consent" aria-labelledby="nsfw-consent-title" aria-describedby="nsfw-consent-description">
     <h2 id="nsfw-consent-title" data-i18n="consent_title">Возрастное предупреждение</h2>
-    <p id="nsfw-consent-description" data-i18n="consent_text">Данная вкладка содержит материалы с возрастными ограничениями, включая обнаженные части тела и откровенные сцены сексуального характера. Заходя на вкладку, ты, друг мой, даешь согласие на просмотр материалов откровенного характера.</p>
+    <p id="nsfw-consent-description" data-i18n="consent_text">Данная вкладка содержит материалы с возрастными ограничениями, включая обнажённые части тела и откровенные сцены сексуального характера. Заходя на вкладку, ты, друг мой, даёшь согласие на просмотр материалов откровенного характера.</p>
     <div class="nsfw-consent-actions">
-      <button class="nsfw-consent-btn" type="button" data-consent-choice="accept" data-i18n="consent_accept">Да - Давай :)</button>
-      <button class="nsfw-consent-btn" type="button" data-consent-choice="decline" data-i18n="consent_decline">Нет - Мне страшно</button>
+      <button class="nsfw-consent-btn" type="button" data-consent-choice="accept" data-i18n="consent_accept">Да — Давай :)</button>
+      <button class="nsfw-consent-btn" type="button" data-consent-choice="decline" data-i18n="consent_decline">Нет — Мне страшно</button>
     </div>
   </dialog>
 

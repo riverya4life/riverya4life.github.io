@@ -34,15 +34,15 @@
       about_heading_music: "Music",
       about_heading_creative: "Creative work",
       about_heading_attitude: "Perspective",
-      about_p1: "I’m interested in developing, moderating and creating interesting projects for communities.",
-      about_p2: "In my free time I study new languages, such as C++, JavaScript and Lua.",
+      about_p1: "I’m interested in developing, moderating, and creating interesting projects for communities.",
+      about_p2: "In my free time I study new languages, such as C++, JavaScript, and Lua.",
       about_p3: "I’m working on FistashkinBot for Discord, and I also write scripts for GTA: SAMP.",
       about_p4: "Fun fact: I’m a verified bot developer on Discord and a reverse engineer (I use IDA Pro).",
       about_p5: "I listen to Sewerslvt (now Cynthoni), TOKYOPILL, femtanyl, sink saiko, yakui the maid, usedcvnt, harmful logic, Machine Girl, Rory in early 20s, goreshit, and similar artists.",
       about_p6: "Alongside programming and learning, I create scenes in Koikatsu and make content for TikTok and Instagram.",
       about_p7: "Don’t judge people for what they listen to, who they listen to, or for getting a genre wrong — Sewerslvt/Cynthoni fans will understand.",
 
-      meta_description: "Python and Lua developer. Projects, links, socials and gallery of riverya4life.",
+      meta_description: "Python and Lua developer. Projects, links, socials, and gallery of riverya4life.",
       og_image_alt: "riverya4life avatar",
       aria_language: "Language",
       aria_share: "Share",
@@ -77,10 +77,14 @@
       music_next: "Next track",
       music_play: "Play",
       music_pause: "Pause",
+      music_seek: "Track position",
+      music_repeat: "Repeat track",
+      music_playlist: "Track list",
+      music_playlist_close: "Collapse track list",
       consent_title: "Age warning",
       consent_text: "This tab contains age-restricted material, including nudity and explicit scenes of a sexual nature. By entering this tab, my friend, you consent to viewing explicit material.",
-      consent_accept: "Yes - Let's go :)",
-      consent_decline: "No - I'm scared"
+      consent_accept: "Yes — Let's go :)",
+      consent_decline: "No — I'm scared"
     },
     ru: {
       meta_title: "riverya4fvckcvnt",
@@ -101,11 +105,11 @@
       splash_prefix: "Нажмите, чтобы ",
       splash_action: "войти",
 
-      link_github_title: "GitHub Профиль",
+      link_github_title: "GitHub-профиль",
       link_github_desc: "Исходный код и репозитории",
-      link_discord_title: "Discord Сообщество",
+      link_discord_title: "Discord-сообщество",
       link_discord_desc: "Присоединяйтесь к серверу",
-      link_telegram_title: "Telegram Канал",
+      link_telegram_title: "Telegram-канал",
       link_telegram_desc: "Новости и обновления",
 
       project_lunaris_desc: "Скрипт для GTA: SAMP, который добавляет новые функции и делает игру удобнее.",
@@ -124,7 +128,7 @@
       about_p6: "Помимо программирования и его изучения, создаю сценки в Koikatsu и делаю контент для TikTok и Instagram.",
       about_p7: "Не стоит осуждать людей за то, что они слушают, кого они слушают или за неточное определение жанра — фанаты Sewerslvt/Cynthoni поймут.",
 
-      meta_description: "Python и Lua разработчик. Проекты, ссылки, соцсети и галерея riverya4life.",
+      meta_description: "Python- и Lua-разработчик. Проекты, ссылки, соцсети и галерея riverya4life.",
       og_image_alt: "Аватар riverya4life",
       aria_language: "Язык",
       aria_share: "Поделиться",
@@ -152,22 +156,26 @@
       lightbox_prev: "Предыдущее изображение",
       lightbox_next: "Следующее изображение",
       discord_widget_label: "Открыть Discord-сервер",
-      discord_widget_alt: "Discord виджет riverya4life",
+      discord_widget_alt: "Discord-виджет riverya4life",
       music_player_label: "Музыкальный плеер",
       music_loading: "Загрузка...",
       music_prev: "Предыдущий трек",
       music_next: "Следующий трек",
       music_play: "Воспроизвести",
       music_pause: "Пауза",
+      music_seek: "Позиция трека",
+      music_repeat: "Повтор трека",
+      music_playlist: "Список треков",
+      music_playlist_close: "Свернуть список треков",
       consent_title: "Возрастное предупреждение",
-      consent_text: "Данная вкладка содержит материалы с возрастными ограничениями, включая обнаженные части тела и откровенные сцены сексуального характера. Заходя на вкладку, ты, друг мой, даешь согласие на просмотр материалов откровенного характера.",
-      consent_accept: "Да - Давай :)",
-      consent_decline: "Нет - Мне страшно"
+      consent_text: "Данная вкладка содержит материалы с возрастными ограничениями, включая обнажённые части тела и откровенные сцены сексуального характера. Заходя на вкладку, ты, друг мой, даёшь согласие на просмотр материалов откровенного характера.",
+      consent_accept: "Да — Давай :)",
+      consent_decline: "Нет — Мне страшно"
     },
     uk: {
       meta_title: "riverya4fvckcvnt",
       btn_subscribe: "Підписатися",
-      bio: "Python та Lua розробник. Створюю Discord-ботів та скрипти для GTA: SAMP.",
+      bio: "Автор цифрового контенту",
       tab_links: "Посилання",
       tab_projects: "Проєкти",
       tab_gallery: "Галерея / Контент",
@@ -183,11 +191,11 @@
       splash_prefix: "Натисніть, щоб ",
       splash_action: "увійти",
 
-      link_github_title: "GitHub Профіль",
+      link_github_title: "GitHub-профіль",
       link_github_desc: "Вихідний код та репозиторії",
-      link_discord_title: "Discord Спільнота",
+      link_discord_title: "Discord-спільнота",
       link_discord_desc: "Приєднуйтесь до сервера",
-      link_telegram_title: "Telegram Канал",
+      link_telegram_title: "Telegram-канал",
       link_telegram_desc: "Новини та оновлення",
 
       project_lunaris_desc: "Скрипт для GTA: SAMP, який додає нові функції та робить гру зручнішою.",
@@ -206,7 +214,7 @@
       about_p6: "Окрім програмування та його вивчення, створюю сценки в Koikatsu і роблю контент для TikTok та Instagram.",
       about_p7: "Не варто засуджувати людей за те, що вони слухають і кого саме слухають, або за неточне визначення жанру — фанати Sewerslvt/Cynthoni зрозуміють.",
 
-      meta_description: "Python та Lua розробник. Проєкти, посилання, соцмережі та галерея riverya4life.",
+      meta_description: "Python- та Lua-розробник. Проєкти, посилання, соцмережі та галерея riverya4life.",
       og_image_alt: "Аватар riverya4life",
       aria_language: "Мова",
       aria_share: "Поділитися",
@@ -234,17 +242,21 @@
       lightbox_prev: "Попереднє зображення",
       lightbox_next: "Наступне зображення",
       discord_widget_label: "Відкрити Discord-сервер",
-      discord_widget_alt: "Discord віджет riverya4life",
+      discord_widget_alt: "Discord-віджет riverya4life",
       music_player_label: "Музичний плеєр",
       music_loading: "Завантаження...",
       music_prev: "Попередній трек",
       music_next: "Наступний трек",
       music_play: "Відтворити",
       music_pause: "Пауза",
+      music_seek: "Позиція треку",
+      music_repeat: "Повтор треку",
+      music_playlist: "Список треків",
+      music_playlist_close: "Згорнути список треків",
       consent_title: "Вікове попередження",
       consent_text: "Ця вкладка містить матеріали з віковими обмеженнями, включно з оголеними частинами тіла та відвертими сценами сексуального характеру. Заходячи на вкладку, ти, друже мій, даєш згоду на перегляд матеріалів відвертого характеру.",
-      consent_accept: "Так - Давай :)",
-      consent_decline: "Ні - Мені страшно"
+      consent_accept: "Так — Давай :)",
+      consent_decline: "Ні — Мені страшно"
     }
   };
 
@@ -302,7 +314,6 @@
       if (value) document.querySelector(selector)?.setAttribute("content", value);
     });
 
-    // Атрибуты: data-i18n-attrs="aria-label:ключ,title:ключ,alt:ключ"
     document.querySelectorAll("[data-i18n-attrs]").forEach((el) => {
       el.dataset.i18nAttrs.split(",").forEach((pair) => {
         const [attr, key] = pair.split(":").map((s) => s.trim());
@@ -408,7 +419,6 @@
     });
   }
 
-  // Перевод строки из JS: i18n.t('ключ', { подстановка: значение })
   function t(key, vars) {
     const lang = document.documentElement.dataset.lang || DEFAULT_LANG;
     let str = translations[lang]?.[key] ?? translations[DEFAULT_LANG]?.[key] ?? key;
