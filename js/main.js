@@ -59,8 +59,10 @@
   }
 
   const DEFAULT_VOLUME = 0.05;
-  const GITHUB_MUSIC_API = 'https://api.github.com/repos/riverya4life/riverya4life.github.io/contents/assets/music?ref=main';
-  const PLAYLIST_CACHE_KEY = 'riverya4_music_playlist_v1';
+  const R2_PUBLIC_BASE = 'https://pub-d8b2ed6c7144451888e323f1b9de9b87.r2.dev';
+  const R2_MUSIC_API = 'https://bold-cherry-b982.lutsiukandrey90.workers.dev/?prefix=audio/';
+  const PLAYLIST_CACHE_KEY = 'riverya4_music_playlist_v2';
+  const PLAYLIST_CACHE_TTL_MS = 30 * 60 * 1000; // 30 минут
   const AUDIO_EXT_RE = /\.(mp3|ogg|wav|flac|m4a)$/i;
 
   const DEFAULT_COVER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
@@ -85,25 +87,26 @@
     </svg>
   `.trim());
 
-  // Резервный список на случай, если GitHub API недоступен или исчерпан rate-limit
+  // Резервный список на случай, если воркер временно недоступен
   const FALLBACK_PLAYLIST = [
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Blooming%20Iridescent%20Flower.mp3', title: 'Blooming Iridescent Flower', artist: 'Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Cynthoni%20Of%20Flames.mp3', title: 'Cynthoni Of Flames', artist: 'Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Existing%20Everywhere.mp3', title: 'Existing Everywhere', artist: 'Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lexapro%20Doesn_t%20Work.mp3', title: 'Lexapro Doesn\'t Work', artist: 'Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Looming_Sorrow_Descent.mp3', title: 'Looming Sorrow Descent', artist: 'Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Lychee%20Ice.mp3', title: 'Lychee Ice', artist: 'Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Newlove.mp3', title: 'Newlove', artist: 'Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Pretty%20Cvnt.mp3', title: 'Pretty Cvnt', artist: 'Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/Shut%20Your%20Bitch%20Ass%20Up_%20PROLAPSE%20OF%20THE%20MIND.mp3', title: 'Shut Your Bitch Ass Up — PROLAPSE OF THE MIND', artist: 'Cynthoni' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/sick%2C%20twisted%2C%20demented.mp3', title: 'sick, twisted, demented', artist: 'Sewerslvt' },
-    { src: 'https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/whatever.mp3', title: 'whatever', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/Blooming%20Iridescent%20Flower.mp3`, title: 'Blooming Iridescent Flower', artist: 'Cynthoni' },
+    { src: `${R2_PUBLIC_BASE}/audio/Cynthoni%20Of%20Flames.mp3`, title: 'Cynthoni Of Flames', artist: 'Cynthoni' },
+    { src: `${R2_PUBLIC_BASE}/audio/Existing%20Everywhere.mp3`, title: 'Existing Everywhere', artist: 'Cynthoni' },
+    { src: `${R2_PUBLIC_BASE}/audio/Lexapro%20Doesn_t%20Work.mp3`, title: 'Lexapro Doesn\'t Work', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/Looming_Sorrow_Descent.mp3`, title: 'Looming Sorrow Descent', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/Lychee%20Ice.mp3`, title: 'Lychee Ice', artist: 'Cynthoni' },
+    { src: `${R2_PUBLIC_BASE}/audio/Newlove.mp3`, title: 'Newlove', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/Pretty%20Cvnt.mp3`, title: 'Pretty Cvnt', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/Shut%20Your%20Bitch%20Ass%20Up_%20PROLAPSE%20OF%20THE%20MIND.mp3`, title: 'Shut Your Bitch Ass Up — PROLAPSE OF THE MIND', artist: 'Cynthoni' },
+    { src: `${R2_PUBLIC_BASE}/audio/sick_twisted_demented.mp3`, title: 'sick, twisted, demented', artist: 'Sewerslvt' },
+    { src: `${R2_PUBLIC_BASE}/audio/whatever.mp3`, title: 'whatever', artist: 'Sewerslvt' },
   ];
 
   let playlist = [];
 
   function parseTrackFilename(filename) {
     const clean = filename
+      .replace(/^audio\//i, '')
       .replace(AUDIO_EXT_RE, '')
       .replace(/_/g, ' ')
       .replace(/\s+/g, ' ')
@@ -120,32 +123,34 @@
     return track.artist ? `${track.artist} — ${track.title}` : track.title;
   }
 
-  async function fetchPlaylistFromGitHub() {
-    try {
-      const cached = sessionStorage.getItem(PLAYLIST_CACHE_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {}
+  async function fetchPlaylistFromR2(forceRefresh = false) {
+    if (!forceRefresh) {
+      try {
+        const raw = localStorage.getItem(PLAYLIST_CACHE_KEY);
+        if (raw) {
+          const { ts, tracks } = JSON.parse(raw);
+          if (Array.isArray(tracks) && tracks.length > 0 && Date.now() - ts < PLAYLIST_CACHE_TTL_MS) {
+            return tracks;
+          }
+        }
+      } catch {}
+    }
 
     try {
-      const res = await fetch(GITHUB_MUSIC_API, {
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const res = await fetch(R2_MUSIC_API);
+      if (!res.ok) throw new Error(`Worker API ${res.status}`);
 
       const items = await res.json();
       if (!Array.isArray(items)) throw new Error('Invalid response');
 
       const tracks = items
-        .filter((item) => item.type === 'file' && AUDIO_EXT_RE.test(item.name))
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+        .filter((item) => item && item.url && AUDIO_EXT_RE.test(item.file || item.url))
+        .sort((a, b) => (a.name || a.file).localeCompare(b.name || b.file, undefined, { sensitivity: 'base' }))
         .map((item) => {
-          const meta = parseTrackFilename(item.name);
+          const meta = parseTrackFilename(item.file || item.name || '');
           return {
-            src: item.download_url || `https://raw.githubusercontent.com/riverya4life/riverya4life.github.io/main/assets/music/${encodeURIComponent(item.name)}`,
-            title: meta.title,
+            src: item.url,
+            title: meta.title || item.name,
             artist: meta.artist,
           };
         });
@@ -153,7 +158,7 @@
       if (tracks.length === 0) throw new Error('No audio files found');
 
       try {
-        sessionStorage.setItem(PLAYLIST_CACHE_KEY, JSON.stringify(tracks));
+        localStorage.setItem(PLAYLIST_CACHE_KEY, JSON.stringify({ ts: Date.now(), tracks }));
       } catch {}
 
       return tracks;
@@ -284,17 +289,23 @@
     return { coverUrl, tagTitle, tagArtist };
   }
 
+  const R2_META_API = 'https://bold-cherry-b982.lutsiukandrey90.workers.dev/?meta=';
+
   async function extractMetadataFromMp3(src) {
     if (metaCache.has(src)) return metaCache.get(src);
 
     try {
-      const res = await fetch(src, { headers: { Range: 'bytes=0-524287' } });
+      // Достаём ключ файла вида "audio/Имя%20трека.mp3" -> "audio/Имя трека.mp3"
+      const rawKey = decodeURIComponent(src.replace(`${R2_PUBLIC_BASE}/`, ''));
+      const metaUrl = `${R2_META_API}${encodeURIComponent(rawKey)}`;
+
+      const res = await fetch(metaUrl, { headers: { Range: 'bytes=0-524287' } });
       if (!res.ok && res.status !== 206) throw new Error('Fetch failed');
       const buf = await res.arrayBuffer();
       let result = parseID3Metadata(buf);
 
       if (result === 'NEED_MORE') {
-        const resFull = await fetch(src, { headers: { Range: 'bytes=0-2621439' } });
+        const resFull = await fetch(metaUrl, { headers: { Range: 'bytes=0-2621439' } });
         const bufFull = await resFull.arrayBuffer();
         result = parseID3Metadata(bufFull);
       }
@@ -501,7 +512,7 @@
   if (!disableMusic) {
     audio.volume = DEFAULT_VOLUME;
 
-    fetchPlaylistFromGitHub().then((tracks) => {
+    fetchPlaylistFromR2().then((tracks) => {
       playlist = tracks;
       renderPlaylist();
       loadTrack(currentTrack, true);

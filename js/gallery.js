@@ -15,12 +15,9 @@
   let consentScrollState = null;
   let nsfwConsentAccepted = false;
 
-  const GITHUB_GALLERY = {
-    owner: 'riverya4life',
-    repo: 'riverya4life.github.io',
-    branch: 'main',
-    folder: 'assets'
-  };
+  const R2_GALLERY_API = 'https://bold-cherry-b982.lutsiukandrey90.workers.dev/?prefix=images/';
+  const GALLERY_CACHE_KEY = 'riverya4_gallery_cache_v1';
+  const GALLERY_CACHE_TTL_MS = 30 * 60 * 1000; // 30 минут
   const galleryGrid = document.getElementById('github-gallery-grid');
 
   let selectedContentCategory = 'sfw';
@@ -53,11 +50,6 @@
       }
     });
   };
-
-  const isGitHubGalleryConfigured = () =>
-    GITHUB_GALLERY.owner !== 'YOUR_GITHUB_USERNAME' &&
-    GITHUB_GALLERY.repo !== 'YOUR_REPOSITORY' &&
-    Boolean(GITHUB_GALLERY.owner && GITHUB_GALLERY.repo && GITHUB_GALLERY.folder);
 
   const filenameToAlt = filename => filename
     .replace(/\.[^.]+$/, '')
@@ -277,26 +269,46 @@
     applyContentFilter(selectedContentCategory);
   };
 
-  const loadGitHubGallery = async () => {
-    if (!galleryGrid || !isGitHubGalleryConfigured()) return;
+  const loadGitHubGallery = async (forceRefresh = false) => {
+    if (!galleryGrid) return;
+
+    if (!forceRefresh) {
+      try {
+        const raw = localStorage.getItem(GALLERY_CACHE_KEY);
+        if (raw) {
+          const { ts, images } = JSON.parse(raw);
+          if (Array.isArray(images) && images.length > 0 && Date.now() - ts < GALLERY_CACHE_TTL_MS) {
+            renderGalleryEntries(images);
+            return;
+          }
+        }
+      } catch {}
+    }
+
     galleryStatus.classList.remove('error');
-    galleryStatus.textContent = 'Загружаю изображения из GitHub…';
+    galleryStatus.textContent = 'Загружаю изображения…';
     galleryGrid.prepend(galleryStatus);
-    const encodedPath = GITHUB_GALLERY.folder.split('/').filter(Boolean).map(encodeURIComponent).join('/');
-    const endpoint = `https://api.github.com/repos/${encodeURIComponent(GITHUB_GALLERY.owner)}/${encodeURIComponent(GITHUB_GALLERY.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(GITHUB_GALLERY.branch)}`;
     try {
-      const response = await fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!response.ok) throw new Error(response.status === 404 ? 'Репозиторий или папка не найдены.' : `GitHub API: ${response.status}`);
+      const response = await fetch(R2_GALLERY_API);
+      if (!response.ok) throw new Error(`Worker API: ${response.status}`);
       const entries = await response.json();
-      if (!Array.isArray(entries)) throw new Error('Указанный путь должен вести к папке.');
+      if (!Array.isArray(entries)) throw new Error('Некорректный ответ сервера.');
       const images = entries
-        .filter(entry => entry.type === 'file' && entry.name.toLowerCase() !== 'favicon.png' && galleryImageExtensions.test(entry.name) && entry.download_url)
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
-        .map(entry => ({ name: entry.name, url: entry.download_url }));
+        .map(entry => {
+          const filename = (entry.file || entry.name || '').replace(/^images\//i, '');
+          return { name: filename, url: entry.url };
+        })
+        .filter(entry => entry.name && entry.name.toLowerCase() !== 'favicon.png' && galleryImageExtensions.test(entry.name) && entry.url)
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
       if (!images.length) throw new Error('В выбранной папке нет поддерживаемых изображений.');
+
+      try {
+        localStorage.setItem(GALLERY_CACHE_KEY, JSON.stringify({ ts: Date.now(), images }));
+      } catch {}
+
       renderGalleryEntries(images);
     } catch (error) {
-      console.warn('[GitHub Gallery]', error);
+      console.warn('[R2 Gallery]', error);
       galleryStatus.classList.add('error');
       galleryStatus.textContent = `Не удалось загрузить галерею: ${error.message} Показаны резервные изображения.`;
       applyContentFilter(selectedContentCategory);
@@ -318,7 +330,7 @@
   if (window.SiteDebug) {
     window.SiteDebug.onLocalFilesLoaded = entries => renderGalleryEntries(entries);
     window.SiteDebug.onDateModeChanged = () => nyController?.sync(true);
-    window.SiteDebug.onReloadGitHub = () => loadGitHubGallery();
+    window.SiteDebug.onReloadGitHub = () => loadGitHubGallery(true);
     window.SiteDebug.onResetNsfwConsent = () => {
       nsfwConsentAccepted = false;
       if (selectedContentCategory === 'nsfw') {
